@@ -13,6 +13,10 @@ K_TOL = 0.35      # A: > 0 -> tolerance = K_TOL x line pitch (never below ROW_TO
 FIT_N = 0         # B: >= 2 -> a row's expected y at the next note follows the slope of its last FIT_N notes
 SLOPE_MAX = 0.1   # B: largest slope used (dy per dx, about 6 degrees); fixed before any tuning, not part of the grid
 HDIG_MID = False  # digit height from mid-octave digits only (octave dots make the other boxes taller)
+C_TOL = 0.0       # C: > 0 -> after tracking, join row pieces that continue each other across a gap (join_pieces); 0 = off
+C_MAXGAP = 0      # C: widest gap a join may bridge, in digit heights (0 = no limit)
+C_FIT = 6         # C: notes at each piece end used to predict its y across the gap; fixed before tuning, not part of the grid
+COLUMN_MODE = 'auto'  # 'auto' = decide one / two columns (_assemble_cols); 'single' = always one column (sheets known to be single-column)
 
 
 def split_note(cls):
@@ -114,7 +118,11 @@ def _aligned_fraction(left, right, hdig):
 def _assemble_cols(dets):
     """Two-column pages: try every empty vertical band in the middle of the page as the gutter; it is a real
     column gap only if the rows left and right of it are NOT at the same heights (single-column pages with long
-    lines have aligned rows on both sides of every gatra gap)."""
+    lines have aligned rows on both sides of every gatra gap).
+    Known limitation (column bench, train): aligned rows cannot tell two columns from one column with a wide gap by
+    geometry alone, so the decision loses real two-column pages and splits single-column pages with wide gaps.
+    COLUMN_MODE = 'single' skips the decision."""
+    if COLUMN_MODE == 'single': return assemble_column(dets)
     notes = [d for d in dets if d['cls'] not in MARK_CLASSES]
     if len(notes) < 40: return assemble_column(dets)
     hs = [d['box'][3] - d['box'][1] for d in notes if d['cls'] != 'pin']
@@ -154,6 +162,39 @@ def line_pitch(notes, xc, yc, hdig):
     return float(np.median(out)) if len(out) >= 5 else None
 
 
+def join_pieces(rows, xc, yc, hdig, tol):
+    """C: join row pieces that continue each other across a gap. Each piece end is extended along the slope of its
+    last / first C_FIT notes (|slope| <= SLOPE_MAX) to the middle of the gap; piece a continues into piece b when b
+    starts right of a's end (at most C_MAXGAP digit heights away) and the two predicted y agree within tol. Only
+    mutual best matches are joined (a's best successor is b and b's best predecessor is a); repeated until none is left."""
+    def end_y(r, x, at_end):
+        t = r[-C_FIT:] if at_end else r[:C_FIT]; ref = t[-1] if at_end else t[0]; xs = [xc(d) for d in t]
+        if len(t) < 2 or max(xs) - min(xs) < 0.5 * hdig: return yc(ref)
+        slope = float(np.clip(np.polyfit(xs, [yc(d) for d in t], 1)[0], -SLOPE_MAX, SLOPE_MAX))
+        return yc(ref) + slope * (x - xc(ref))
+    rows = [sorted(r, key=xc) for r in rows]
+    while len(rows) > 1:
+        cand = []
+        for i, a in enumerate(rows):
+            for j, b in enumerate(rows):
+                gap = xc(b[0]) - xc(a[-1])
+                if i == j or gap < 0.2 * hdig or (C_MAXGAP and gap > C_MAXGAP * hdig): continue
+                xm = (xc(a[-1]) + xc(b[0])) / 2
+                dy = abs(end_y(a, xm, True) - end_y(b, xm, False))
+                if dy < tol: cand.append((dy, i, j))
+        nxt, prv = {}, {}
+        for dy, i, j in sorted(cand): nxt.setdefault(i, j); prv.setdefault(j, i)
+        pairs = {i: j for i, j in nxt.items() if prv.get(j) == i}
+        if not pairs: break
+        new = []
+        for i in [i for i in range(len(rows)) if i not in pairs.values()]:
+            chain = list(rows[i])
+            while i in pairs: i = pairs[i]; chain += rows[i]
+            new.append(chain)
+        rows = new
+    return rows
+
+
 def assemble_column(dets):
     notes = [d for d in dets if d['cls'] not in MARK_CLASSES]
     marks = [d for d in dets if d['cls'] in MARK_CLASSES]
@@ -171,9 +212,9 @@ def assemble_column(dets):
         return (y0 + y1) / 2
     xc = lambda d: (d['box'][0] + d['box'][2]) / 2
     tol = ROW_TOL * hdig
-    if K_TOL > 0:  # A: handwritten lines drift more than printed ones, but never by half the line spacing
-        pitch = line_pitch(notes, xc, yc, hdig)
-        if pitch: tol = max(tol, min(K_TOL * pitch, 0.45 * pitch))
+    pitch = line_pitch(notes, xc, yc, hdig) if K_TOL > 0 or C_TOL > 0 else None
+    if K_TOL > 0 and pitch:  # A: handwritten lines drift more than printed ones, but never by half the line spacing
+        tol = max(tol, min(K_TOL * pitch, 0.45 * pitch))
     def expected_y(r, x):
         """y where row r should be at x: its last note's y, moved along the slope of its last FIT_N notes (B)."""
         last = r[-1]
@@ -193,6 +234,7 @@ def assemble_column(dets):
             if dy < bd: best, bd = r, dy
         if best is None: rows.append([d])
         else: best.append(d)
+    if C_TOL > 0 and pitch: rows = join_pieces(rows, xc, yc, hdig, max(tol, min(C_TOL * pitch, 0.45 * pitch)))
     rows.sort(key=lambda r: float(np.median([yc(d) for d in r])))
     out_rows = []
     for r in rows:

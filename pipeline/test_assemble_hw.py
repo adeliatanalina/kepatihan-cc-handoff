@@ -37,11 +37,13 @@ LEVELS = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 @contextlib.contextmanager
 def baseline_rules():
-    """The original row rules (K_TOL=0, FIT_N=0, HDIG_MID off), restored afterwards. Test pages are always built under
-    these, so changing assemble.py's defaults cannot change them."""
-    old = (A.K_TOL, A.FIT_N, A.HDIG_MID); A.K_TOL, A.FIT_N, A.HDIG_MID = 0.0, 0, False
+    """The original row rules (K_TOL=0, FIT_N=0, HDIG_MID off, C off, COLUMN_MODE 'auto'), restored afterwards. Test
+    pages are always built under these, so changing assemble.py's defaults cannot change them."""
+    names = ('K_TOL', 'FIT_N', 'HDIG_MID', 'C_TOL', 'COLUMN_MODE'); old = [getattr(A, n) for n in names]
+    for n, v in zip(names, (0.0, 0, False, 0.0, 'auto')): setattr(A, n, v)
     try: yield
-    finally: A.K_TOL, A.FIT_N, A.HDIG_MID = old
+    finally:
+        for n, v in zip(names, old): setattr(A, n, v)
 
 
 def distort(symbols, s, rng):
