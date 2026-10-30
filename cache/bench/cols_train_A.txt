@@ -1,0 +1,55 @@
+train: 129 eligible pages -> 60 pairs
+  10/60 pairs
+  20/60 pairs
+  30/60 pairs
+  40/60 pairs
+  50/60 pairs
+  60/60 pairs
+  20/120 negative pages
+  40/120 negative pages
+  60/120 negative pages
+  80/120 negative pages
+  100/120 negative pages
+  120/120 negative pages
+split=train pairs=60 seed=1 set=[]
+
+POSITIVES: two columns (want all taken as 2-col)
+category     s pages taken as 2-col  SER mean  median  rows found/true
+ aligned  0.00    60     32/60         24.10%   0.00%             0.82
+ aligned  0.25    60     36/60         23.00%   3.18%             0.92
+ aligned  0.50    60     44/60         18.17%   5.14%             1.02
+ aligned  0.75    60     46/60         20.94%   8.38%             1.10
+ aligned  1.00    60     50/60         24.05%  16.38%             1.23
+   small  0.00    60     46/60         12.50%   0.00%             0.92
+   small  0.25    60     40/60         18.87%   2.93%             0.93
+   small  0.50    60     41/60         20.71%   5.36%             1.01
+   small  0.75    60     51/60         15.61%   7.95%             1.12
+   small  1.00    60     46/60         26.04%  18.81%             1.21
+   large  0.00    60     48/60         11.14%   0.00%             0.95
+   large  0.25    60     41/60         17.81%   2.37%             0.96
+   large  0.50    60     40/60         21.37%   5.90%             1.01
+   large  0.75    60     44/60         21.90%   8.80%             1.09
+   large  1.00    60     49/60         25.19%  17.06%             1.23
+
+NEGATIVES: one column with a gap (want none taken as 2-col)
+category     s pages taken as 2-col  SER mean  median  rows found/true
+ aligned  0.00   120      0/120         0.00%   0.00%             1.00
+ aligned  0.25   120      0/120         2.23%   1.75%             1.06
+ aligned  0.50   120      1/120         4.94%   3.92%             1.09
+ aligned  0.75   120      1/120         9.59%   7.14%             1.21
+ aligned  1.00   120     12/120        18.25%  10.93%             1.37
+   small  0.00   120     43/120        17.91%   0.00%             1.33
+   small  0.25   120     33/120        15.91%   2.90%             1.32
+   small  0.50   120     38/120        20.42%   6.22%             1.43
+   small  0.75   120     41/120        24.73%  12.91%             1.53
+   small  1.00   120     63/120        35.05%  40.78%             1.81
+   large  0.00   120    115/120        51.65%  53.58%             1.97
+   large  0.25   120    105/120        49.36%  52.94%             1.99
+   large  0.50   120    104/120        49.11%  52.81%             2.01
+   large  0.75   120     81/120        41.81%  49.98%             1.95
+   large  1.00   120     81/120        43.18%  49.17%             1.99
+
+TOTALS  lost 2-col (positives): 246/900   false 2-col (negatives): 718/1800   SER mean positives 20.09%, negatives 25.61%
+         aligned: lost 92/300, false 14/600
+           small: lost 76/300, false 218/600
+           large: lost 78/300, false 486/600
