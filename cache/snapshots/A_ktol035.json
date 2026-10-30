@@ -1,0 +1,2641 @@
+{
+"PB_Ayak-Ayakan_Ayak2anSesanti.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 169,
+"n_diff": 48
+},
+"PB_Ayak-ayakan_Rangu2Ayak.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 109,
+"n_diff": 16
+},
+"PB_Gendhing-bonang_Magak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 324,
+"n_diff": 0
+},
+"PB_Gendhing-bonang_Parigentang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 28,
+"n_ref": 876,
+"n_diff": 0
+},
+"PB_Gendhing-inggah_GolekLambangsari.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 240,
+"n_diff": 0
+},
+"PB_Gendhing_Muncar-Priyambada.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 21,
+"n_ref": 336,
+"n_diff": 0
+},
+"PB_Gendhing_Tunggul-PaculGowang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 168,
+"n_diff": 0
+},
+"PB_Jineman_BangSumirat.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 65,
+"n_diff": 0
+},
+"PB_Ketawang-gendhing_Angun2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 320,
+"n_diff": 0
+},
+"PB_Ketawang-gendhing_GulaGanthi_gendhing.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 22,
+"n_ref": 352,
+"n_diff": 0
+},
+"PB_Ketawang-gendhing_Widyastuti-Basuki.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 113,
+"n_diff": 0
+},
+"PB_Ketawang_Brantamentul.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Ketawang_Ganggamina.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 48,
+"n_diff": 0
+},
+"PB_Ketawang_Sitamardawa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"PB_Ladrang_KapandukingTyas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Ladrang_Membat.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 64,
+"n_diff": 0
+},
+"PB_Ladrang_Suwignya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Ladrang_Uga2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Lancaran-bubaran_Canthoka.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 152,
+"n_diff": 0
+},
+"PB_Lancaran-bubaran_Vadera.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 128,
+"n_diff": 0
+},
+"PB_Lancaran_Anaini.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 2,
+"n_ref": 28,
+"n_diff": 0
+},
+"PB_Lancaran_Asas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 64,
+"n_diff": 0
+},
+"PB_Lancaran_Singanebah.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 108,
+"n_diff": 0
+},
+"PB_Langgam_JenangGula.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Langgam_LelaLedhung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Langgam_Pawelingku.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Srepegan_SrepeganTunggaljiwa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 59,
+"n_diff": 0
+},
+"PL_Gendhing-bonang_DhenggungSulurkangkung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 436,
+"n_diff": 0
+},
+"PL_Gendhing-bonang_Majemuk.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 372,
+"n_diff": 4
+},
+"PL_Gendhing-bonang_Pangrawit.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 26,
+"n_ref": 838,
+"n_diff": 0
+},
+"PL_Gendhing_Jatikondhang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"PL_Gendhing_Rasamadu-DhandhanggulaMaskentar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 273,
+"n_diff": 0
+},
+"PL_Jineman_Kandheg.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 81,
+"n_diff": 0
+},
+"PL_Jineman_MijilSesanti.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 57,
+"n_diff": 0
+},
+"PL_Jineman_TulisKresna.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 49,
+"n_diff": 2
+},
+"PL_Kemuda_Kemuda.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 93,
+"n_diff": 0
+},
+"PL_Kemuda_KemudaKapirekta.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 105,
+"n_diff": 4
+},
+"PL_Kemuda_KemudaRangsang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 33,
+"n_diff": 0
+},
+"PL_Ketawang-gendhing-bonang_Jalaga_bonang.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 616,
+"n_diff": 8
+},
+"PL_Ketawang-gendhing-bonang_Jalaga_bonang.pdf|1": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 608,
+"n_diff": 0
+},
+"PL_Ketawang-gendhing_Jalaga_rebab.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 551,
+"n_diff": 8
+},
+"PL_Ketawang-gendhing_Jalaga_rebab.pdf|1": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 418,
+"n_diff": 2
+},
+"PL_Ketawang-gendhing_Janalana.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 416,
+"n_diff": 0
+},
+"PL_Ketawang-gendhing_Manikmaninten.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 140,
+"n_diff": 0
+},
+"PL_Ketawang-gendhing_Rendah.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 247,
+"n_diff": 0
+},
+"PL_Ketawang_Barikan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 64,
+"n_diff": 0
+},
+"PL_Ketawang_Pujitama.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 93,
+"n_diff": 0
+},
+"PL_Ketawang_SinomPatembaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 109,
+"n_diff": 0
+},
+"PL_Ketawang_Tropongbang_ketawang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"PL_Ladrang_Eling2Subasiti.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"PL_Ladrang_Kudhawa.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 1
+},
+"PL_Ladrang_Sobanlah_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 48,
+"n_diff": 0
+},
+"PL_Lancaran_Cirebonan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 2,
+"n_ref": 28,
+"n_diff": 0
+},
+"PL_Lancaran_Pambuka.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PL_Lancaran_Tropongan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 75,
+"n_diff": 0
+},
+"PL_Srepegan_SrepeganBinangun.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 73,
+"n_diff": 0
+},
+"PN_Ayak-Ayakan_Ayak2anMangu-Enggar2.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 201,
+"n_diff": 35
+},
+"PN_Gendhing_Bondhet-Wirangrong.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 301,
+"n_diff": 0
+},
+"PN_Gendhing_Gliyung-TebuSakUyun.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 149,
+"n_diff": 0
+},
+"PN_Jineman_KenyaWukir.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 111,
+"n_diff": 1
+},
+"PN_Jineman_MijilWidawaten.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 37,
+"n_diff": 0
+},
+"PN_Jineman_UlerKambang_nyamat.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 73,
+"n_diff": 0
+},
+"PN_Kemuda_Kemuda-MijilKethoprak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 225,
+"n_diff": 0
+},
+"PN_Kemuda_Kemuda.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 109,
+"n_diff": 0
+},
+"PN_Ketawang-gendhing_Ciptawedhar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"PN_Ketawang-gendhing_Ela2Penganten-MijilPanglilih.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 23,
+"n_ref": 547,
+"n_diff": 458
+},
+"PN_Ketawang-gendhing_Ela2_5.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 22,
+"n_ref": 431,
+"n_diff": 311
+},
+"PN_Ketawang_Gandamastuti.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 95,
+"n_diff": 3
+},
+"PN_Ketawang_Sumekar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 65,
+"n_diff": 0
+},
+"PN_Ladrang_GanggongTirta_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PN_Ladrang_Puspateja.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 109,
+"n_diff": 0
+},
+"PN_Lagu-Dolanan_SopirBecak.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 172,
+"n_diff": 31
+},
+"PN_Lagu-Dolanan_SwaraSuling.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 134,
+"n_diff": 25
+},
+"PN_Lagu-dolanan_JambeThukul_dolanan.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 45,
+"n_diff": 2
+},
+"PN_Lagu-dolanan_TahuTempe.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"PN_Lancaran_GulaKlapa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 142,
+"n_diff": 0
+},
+"PN_Lancaran_Pambagyarja.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 76,
+"n_diff": 0
+},
+"PN_Langgam_GagatEnjang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PN_Langgam_MelathiRinonce.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PN_Srepegan_SrepegPajang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 45,
+"n_diff": 0
+},
+"PN_Srepegan_SrepeganWitingKlapa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 41,
+"n_diff": 0
+},
+"SM_Ayak-Ayakan_Ayak2anApaBenere.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 169,
+"n_diff": 56
+},
+"SM_Ayak-Ayakan_Ayak2anMijilLarasati.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 197,
+"n_diff": 56
+},
+"SM_Gendhing_KembarAnyarTebuSakUyun.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 296,
+"n_diff": 0
+},
+"SM_Gendhing_Patedhan-Praja.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 25,
+"n_ref": 392,
+"n_diff": 0
+},
+"SM_Gendhing_Randhanunut.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 198,
+"n_diff": 2
+},
+"SM_Gendhing_Sidamukti.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 232,
+"n_diff": 0
+},
+"SM_Kemuda_KemudaManyuri.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 62,
+"n_diff": 2
+},
+"SM_Ketawang-gendhing_AlasPadhang-KandhaManyura.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 217,
+"n_diff": 0
+},
+"SM_Ketawang-gendhing_Kawit.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 149,
+"n_diff": 0
+},
+"SM_Ketawang-gendhing_MerakKesimpir-Randhat.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 309,
+"n_diff": 0
+},
+"SM_Ketawang_Mandragini.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"SM_Ketawang_Puspawarna.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"SM_Ketawang_PuspawarnaNibani.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"SM_Ketawang_Yitma.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 113,
+"n_diff": 0
+},
+"SM_Ladrang_Dirgahayu.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"SM_Ladrang_Eling2Suralaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"SM_Ladrang_TebuSakUyun.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SM_Lagu-Dolanan_GodrilLumajang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 33,
+"n_diff": 0
+},
+"SM_Lagu-dolanan_Gajah2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SM_Lancaran_KembangJeruk_lancaran.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 93,
+"n_diff": 0
+},
+"SM_Lancaran_WitingKlapa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SM_Lancaran_Wrahatbala.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 92,
+"n_diff": 0
+},
+"SM_Srepegan_SrepeganKalon.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 45,
+"n_diff": 1
+},
+"SM_Srepegan_SrepeganManyuri.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 46,
+"n_diff": 0
+},
+"SN_Ayak-Ayakan_Ayak2anAnjangMas.pdf|0": {
+"ok": false,
+"two_col": true,
+"n_rows": 30,
+"n_ref": 454,
+"n_diff": 100
+},
+"SN_Ayak-Ayakan_Ayak2anTlutur.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 129,
+"n_diff": 12
+},
+"SN_Gendhing-bonang_Imawinenda.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 593,
+"n_diff": 0
+},
+"SN_Gendhing-bonang_PujanggaGandrung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 597,
+"n_diff": 0
+},
+"SN_Gendhing-bonang_SekarTawang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 312,
+"n_diff": 0
+},
+"SN_Gendhing-bonang_SekaringTawang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 568,
+"n_diff": 0
+},
+"SN_Gendhing-bonang_Somantara.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 565,
+"n_diff": 0
+},
+"SN_Gendhing_Kanyut-peksikuwung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 409,
+"n_diff": 0
+},
+"SN_Gendhing_KembangTiba-KembangGadhungNgayangan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 501,
+"n_diff": 0
+},
+"SN_Gendhing_Larasati.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 27,
+"n_ref": 421,
+"n_diff": 0
+},
+"SN_Gendhing_Lungkeh-Randhamaya-Siyem.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 584,
+"n_diff": 13
+},
+"SN_Gendhing_Turirawa-PeksiKuwung.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 25,
+"n_ref": 397,
+"n_diff": 0
+},
+"SN_Ketawang-gendhing_Erang2KetawangGendhing.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 174,
+"n_diff": 0
+},
+"SN_Ketawang-gendhing_Krawitan.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 23,
+"n_ref": 725,
+"n_diff": 3
+},
+"SN_Ketawang-gendhing_Krawitan_klenengan.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 597,
+"n_diff": 1
+},
+"SN_Ketawang-gendhing_Manuhara-GulaDrawa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 243,
+"n_diff": 0
+},
+"SN_Ketawang_KedhatonBenta_ketawang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 145,
+"n_diff": 0
+},
+"SN_Ketawang_Pedaringankebak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 49,
+"n_diff": 0
+},
+"SN_Ketawang_SinomSukaUtama.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 12,
+"n_ref": 177,
+"n_diff": 0
+},
+"SN_Ketawang_Swedakara.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SN_Ladrang_BalungJagung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 76,
+"n_diff": 0
+},
+"SN_Ladrang_Kandha.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 149,
+"n_diff": 0
+},
+"SN_Ladrang_Retnaningsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 79,
+"n_diff": 0
+},
+"SN_Ladrang_Sobrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 141,
+"n_diff": 0
+},
+"SN_Srepegan_SrepeganDhandhanggula.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 41,
+"n_diff": 0
+},
+"SN_Srepegan_SrepeganGambuh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 41,
+"n_diff": 0
+},
+"SN_Srepegan_SrepeganLasem.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 12,
+"n_ref": 129,
+"n_diff": 0
+},
+"SN_Srepegan_SrepeganPinjalan.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 157,
+"n_diff": 48
+},
+"SS_Ayak-Ayakan_Ayak2anMataraman.pdf|0": {
+"ok": false,
+"two_col": true,
+"n_rows": 32,
+"n_ref": 456,
+"n_diff": 17
+},
+"SS_Gendhing_Mandul-KembangTanjung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 409,
+"n_diff": 0
+},
+"SS_Gendhing_SekarPritanjala.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 296,
+"n_diff": 0
+},
+"SS_Gendhing_Wangsaguna-Janggalana.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 22,
+"n_ref": 352,
+"n_diff": 2
+},
+"SS_Jineman_GlathikGlindhing.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 158,
+"n_diff": 0
+},
+"SS_Jineman_Marikangen.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 45,
+"n_diff": 0
+},
+"SS_Ketawang-gendhing_Panglawetganda-Janti.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 299,
+"n_diff": 2
+},
+"SS_Ketawang-gendhing_Sumedhang-Lompongkeli.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 261,
+"n_diff": 0
+},
+"SS_Ketawang-gendhing_SumedhangKebar-GonjangGanjingLikthoMataram_yogya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 21,
+"n_ref": 333,
+"n_diff": 0
+},
+"SS_Ketawang_KinanthiTlutur.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 94,
+"n_diff": 0
+},
+"SS_Ketawang_PangkurDhudhakasmaran.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"SS_Ladrang_CandraUpa.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 129,
+"n_diff": 4
+},
+"SS_Ladrang_Gandasuli_yogya.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 4
+},
+"SS_Ladrang_LaraAsmara.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SS_Ladrang_Sawunggaling_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"SS_Lancaran_GlopaGlape.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"SS_Lancaran_Surabayan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 44,
+"n_diff": 0
+},
+"SS_Langgam_BengawanSala.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SS_Langgam_PetisManis.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"SS_Srepegan_SrepeganMataraman.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 94,
+"n_diff": 2
+},
+"SS_Srepegan_SrepeganSriMartana.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 120,
+"n_diff": 0
+},
+"Amarsudi.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 376,
+"n_diff": 0
+},
+"Lungkeh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 441,
+"n_diff": 0
+},
+"Ada2Megatruh_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Ada2Mijil_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Adiwarna-Mangkana-Kengguh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 320,
+"n_diff": 0
+},
+"Agul2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 543,
+"n_diff": 0
+},
+"Agul2.pdf|1": {
+"ok": true,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 545,
+"n_diff": 0
+},
+"ArumAsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 176,
+"n_diff": 0
+},
+"BabarLayar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 399,
+"n_diff": 0
+},
+"BabarLayar.pdf|1": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 448,
+"n_diff": 0
+},
+"Bambong.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 102,
+"n_diff": 2
+},
+"Banten.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 48,
+"n_diff": 0
+},
+"BanyakNglangi.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 109,
+"n_diff": 0
+},
+"Bayemtur.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Bedhati.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 88,
+"n_diff": 0
+},
+"BektiSri.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 256,
+"n_diff": 0
+},
+"BimaKurdaSemarangan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 205,
+"n_diff": 0
+},
+"Blabak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 144,
+"n_diff": 0
+},
+"Bremara.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 33,
+"n_ref": 754,
+"n_diff": 625
+},
+"Candranata-Blabak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 288,
+"n_diff": 0
+},
+"Candranata-Retnaningsih-Kapirekta.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 256,
+"n_diff": 0
+},
+"Candranata-Retnaningsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"Candrasari-Kagok.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 248,
+"n_diff": 0
+},
+"Daradasih-Kagok.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 565,
+"n_diff": 3
+},
+"Daradasih.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 469,
+"n_diff": 3
+},
+"DhandhanggulaMaskentar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 128,
+"n_diff": 0
+},
+"DhenggungBanten.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"DhenggungMedharsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 512,
+"n_diff": 0
+},
+"DhenggungMlaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 320,
+"n_diff": 0
+},
+"DhenggungNgesthiraras.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 448,
+"n_diff": 0
+},
+"DhenggungRaras.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"DhenggungTurulare.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 12,
+"n_ref": 207,
+"n_diff": 9
+},
+"DhenggungTurulareKethuk4.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 192,
+"n_diff": 0
+},
+"Dhondhongsari.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 21,
+"n_ref": 336,
+"n_diff": 0
+},
+"Durma.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"Eling2Winangun.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 45,
+"n_diff": 0
+},
+"Garmenda.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"Girisa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"Goyang-Kagok.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 248,
+"n_diff": 0
+},
+"Goyang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 296,
+"n_diff": 0
+},
+"Gudhasih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"GunungKembar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Hastama.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"Jangkah.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 448,
+"n_diff": 0
+},
+"KagokLaras-PlayonBedhayan.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 30,
+"n_ref": 592,
+"n_diff": 479
+},
+"KagokLaras.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 31,
+"n_ref": 495,
+"n_diff": 0
+},
+"Kapirekta.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 44,
+"n_diff": 0
+},
+"KembangGempol-Bayemtur.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 176,
+"n_diff": 0
+},
+"KembangMayang.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 432,
+"n_diff": 275
+},
+"KembangWijaya-Kusuma.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 400,
+"n_diff": 213
+},
+"KembangWijaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"Kembangmara.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 36,
+"n_ref": 579,
+"n_diff": 0
+},
+"Kodhokan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 392,
+"n_diff": 0
+},
+"Kodhokan_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 216,
+"n_diff": 0
+},
+"Komara.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 352,
+"n_diff": 0
+},
+"Komara_inggah4.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 288,
+"n_diff": 0
+},
+"KombangMaraSemarangan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Kombangmara.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 560,
+"n_diff": 425
+},
+"KumaraMaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Lalijiwa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 240,
+"n_diff": 0
+},
+"LangenBranta.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 144,
+"n_diff": 0
+},
+"LanjarNgirim.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 575,
+"n_diff": 0
+},
+"LaraBranta.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 93,
+"n_diff": 0
+},
+"LaraSuka.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 23,
+"n_ref": 361,
+"n_diff": 0
+},
+"LarasBranta.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 232,
+"n_diff": 0
+},
+"Larasati-Sarilaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 249,
+"n_diff": 0
+},
+"Larastangis.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"Lebdajiwa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 113,
+"n_diff": 0
+},
+"Logondhang-BanyakNglangi.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 249,
+"n_diff": 0
+},
+"Logondhang-Eling2-GondhangKasih.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 23,
+"n_ref": 361,
+"n_diff": 2
+},
+"Logondhang-Eling2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 249,
+"n_diff": 0
+},
+"LogondhangBedhayan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 313,
+"n_diff": 0
+},
+"Longgorlasem.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 128,
+"n_diff": 0
+},
+"Mangkana-Kengguh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 173,
+"n_diff": 0
+},
+"Manikmaninten_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 76,
+"n_diff": 0
+},
+"Maskumambang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 61,
+"n_diff": 0
+},
+"Maya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"MayangMekar-BanyakNglangi.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 21,
+"n_ref": 336,
+"n_diff": 0
+},
+"MayangMekar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"Mayangsari.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"Megatruh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"MenggakLayar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"MijilGondhangKasih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 128,
+"n_diff": 0
+},
+"MijilPanglilih.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 103,
+"n_diff": 3
+},
+"Mintasih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"Muntap.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 22,
+"n_ref": 704,
+"n_diff": 0
+},
+"Natapangarsa-Rajamanggala.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 319,
+"n_diff": 0
+},
+"Ngrumpaka.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 320,
+"n_diff": 0
+},
+"Nusantara.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 45,
+"n_diff": 0
+},
+"Obah.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"OrangAring.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 213,
+"n_diff": 0
+},
+"PangkurMacapat.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"PangkurMintasih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"PangkurNgrenas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"Pasang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 480,
+"n_diff": 0
+},
+"Pasangwetan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 176,
+"n_diff": 0
+},
+"Playon.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 23,
+"n_ref": 368,
+"n_diff": 0
+},
+"PlayonBedhayan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"Prabangkara.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 240,
+"n_diff": 0
+},
+"Prasaja.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PringGlendhengan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 281,
+"n_diff": 0
+},
+"Pujiwidada.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"Raja.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 272,
+"n_diff": 0
+},
+"RandhaNgangsu-PucungLayung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 152,
+"n_diff": 0
+},
+"RandhaNgangsu.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 88,
+"n_diff": 0
+},
+"Rarangangsu.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 160,
+"n_diff": 0
+},
+"Rarangangsu_darsono.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 288,
+"n_diff": 0
+},
+"Raraskaton.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Rasamadu-Harsaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 289,
+"n_diff": 0
+},
+"Rasamulya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"RetnaKedhiri.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 109,
+"n_diff": 0
+},
+"Retnaningsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"Sariraras.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 345,
+"n_diff": 0
+},
+"Sawunggaling.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 233,
+"n_diff": 0
+},
+"SayangGunung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 144,
+"n_diff": 0
+},
+"SekarBlabak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 77,
+"n_diff": 0
+},
+"SekarDhandhanggulaSemarangan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 249,
+"n_diff": 0
+},
+"SekarDurma.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 290,
+"n_diff": 0
+},
+"SekarMegatruh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"SekarPangkur.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"SekarPangkur_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Sekarteja.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 432,
+"n_diff": 268
+},
+"Semanggita-Sarilaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 375,
+"n_diff": 0
+},
+"Sembawa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"SembawaBedhayan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"SembawaGendhing-Sembawa.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"SembawaGendhing-TedhakSaking.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 24,
+"n_ref": 384,
+"n_diff": 0
+},
+"SemburHadas-Tombohoneng-Kagok.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 313,
+"n_diff": 0
+},
+"SemburHadas-Tombohoneng-MijilPanglilih.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 307,
+"n_diff": 3
+},
+"SemburHadas-Tombohoneng-PangkurNgrenas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 297,
+"n_diff": 0
+},
+"SemburHadas-Tombohoneng.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 217,
+"n_diff": 0
+},
+"Sesanti.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 297,
+"n_diff": 0
+},
+"SidaAsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 320,
+"n_diff": 0
+},
+"Sidamulya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 394,
+"n_diff": 0
+},
+"Sidhangan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 277,
+"n_diff": 0
+},
+"Singa2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"Siringan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"Slebrak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 478,
+"n_diff": 0
+},
+"Sobanlah.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 128,
+"n_diff": 0
+},
+"Srenggara.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 12,
+"n_ref": 254,
+"n_diff": 5
+},
+"Srigunting-SukaAsih.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 33,
+"n_ref": 532,
+"n_diff": 0
+},
+"Sumekar-Kagok.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 312,
+"n_diff": 0
+},
+"daradasih_bonang.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 464,
+"n_diff": 394
+},
+"PB_Gendhing_SekarGambuh.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 229,
+"n_diff": 0
+},
+"PB_Jineman_MontorKandheg.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 35,
+"n_diff": 0
+},
+"PL_Gendhing-bonang_DhenggungSilir.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 295,
+"n_diff": 0
+},
+"PL_Gendhing_JatiKondhang-TedhakSaking.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 592,
+"n_diff": 459
+},
+"PL_Kemuda_KemudaKembangKapas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 41,
+"n_diff": 0
+},
+"PL_Lancaran_Lima.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 44,
+"n_diff": 0
+},
+"PN_Gendhing_Bondhan-Saratruna.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 21,
+"n_ref": 544,
+"n_diff": 148
+},
+"PN_Ketawang_Kontap.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SM_Kemuda_KemudaKembangKapas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 4,
+"n_ref": 41,
+"n_diff": 0
+},
+"SM_Srepegan_SrepegBanyumasan_NS.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 61,
+"n_diff": 0
+},
+"SN_Ladrang_Andhem2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 117,
+"n_diff": 0
+},
+"SS_Ayak-Ayakan_Ayak2anGadhungMlathiLengkap.pdf|0": {
+"ok": false,
+"two_col": true,
+"n_rows": 30,
+"n_ref": 438,
+"n_diff": 60
+},
+"SS_Jineman_UlerKambang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 73,
+"n_diff": 0
+},
+"SS_Ketawang-gendhing_Gandakusuma-SurungDhayungMataraman.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 23,
+"n_ref": 387,
+"n_diff": 3
+},
+"SS_Ketawang_Mayar2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SS_Ketawang_MijilLarasati_ketawang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"SS_Lancaran_MaesaLiwung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 12,
+"n_ref": 192,
+"n_diff": 0
+},
+"SS_Langgam_Ali2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"BabarLayar_ladrang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 144,
+"n_diff": 0
+},
+"Balabak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 48,
+"n_diff": 0
+},
+"Candrakirana-RetnaKedhiri.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 264,
+"n_diff": 0
+},
+"Candrasari-Blabak.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 280,
+"n_diff": 0
+},
+"Candrasari-Grenteng.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 216,
+"n_diff": 0
+},
+"GondrongPangasih-Rendeng.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 376,
+"n_diff": 0
+},
+"Hanjali.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+},
+"Kagok.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 8,
+"n_ref": 113,
+"n_diff": 0
+},
+"Kastuba.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 12,
+"n_ref": 383,
+"n_diff": 0
+},
+"KembangPeteBanyumasan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"Lembah.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 240,
+"n_diff": 0
+},
+"Pacarcina.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 145,
+"n_diff": 0
+},
+"Pamusthi.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 352,
+"n_diff": 0
+},
+"Rarajala.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 247,
+"n_diff": 0
+},
+"Rarangangsu-RandhaNgangsu.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"Sarilaya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 112,
+"n_diff": 0
+},
+"Sariraras-Bambong.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 431,
+"n_diff": 2
+},
+"Sasangka.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 224,
+"n_diff": 0
+},
+"SembawaGendhing-TedhakSaking-Girisa.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 29,
+"n_ref": 464,
+"n_diff": 0
+},
+"PB_Ayak-Ayakan_Ayak2anPamungkas.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 14,
+"n_ref": 185,
+"n_diff": 48
+},
+"PB_Ketawang_LangenGita.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 81,
+"n_diff": 0
+},
+"PB_Lancaran-bubaran_Arum2.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PB_Srepegan_SrepeganManyura.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 64,
+"n_diff": 0
+},
+"PL_Gendhing_Logondhang-Eling2-PucungWuyung.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 314,
+"n_diff": 0
+},
+"PL_Lancaran-bubaran_UdanMas-CucurBiru.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 11,
+"n_ref": 178,
+"n_diff": 0
+},
+"PL_Lancaran-bubaran_UdanMas.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PN_Ayak-Ayakan_Ayak2anMangu.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 9,
+"n_ref": 129,
+"n_diff": 32
+},
+"PN_Ayak-Ayakan_Ayak2anNem.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 89,
+"n_diff": 20
+},
+"PN_Lancaran-bubaran_KembangPacar.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PN_Lancaran-bubaran_Purwaka.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 76,
+"n_diff": 0
+},
+"PN_Lancaran_SayukKarya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 44,
+"n_diff": 0
+},
+"PN_Langgam_KadhungTresna.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"PN_Srepegan_SrepeganNem.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 69,
+"n_diff": 0
+},
+"SM_Ayak-Ayakan_Ayak2anTalu.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 17,
+"n_ref": 198,
+"n_diff": 22
+},
+"SM_Ayak-Ayakan_Ayak2anUmbuldonga.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 157,
+"n_diff": 48
+},
+"SM_Ladrang_Mugirahayu.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 3,
+"n_ref": 48,
+"n_diff": 0
+},
+"SM_Sampak_Sampak.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 49,
+"n_diff": 6
+},
+"SM_Sampak_SampakTlutur.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 57,
+"n_diff": 7
+},
+"SM_Sampak_SampakTlutur2.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 61,
+"n_diff": 7
+},
+"SM_Srepegan_Srepeg-KacangIjo.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 112,
+"n_diff": 0
+},
+"SN_Ayak-Ayakan_Ayak2an.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 89,
+"n_diff": 20
+},
+"SN_Ketawang-gendhing_UdanMas_ketawangGendhing.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 16,
+"n_ref": 245,
+"n_diff": 0
+},
+"SN_Sampak_Sampak.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 41,
+"n_diff": 6
+},
+"SN_Srepegan_Srepegan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 69,
+"n_diff": 0
+},
+"SS_Ayak-Ayakan_Ayak2an.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 13,
+"n_ref": 173,
+"n_diff": 16
+},
+"SS_Lancaran-bubaran_Sembunggilang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"SS_Sampak_Sampak.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 65,
+"n_diff": 9
+},
+"SS_Srepegan_SrepTluturPinjalan.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 6,
+"n_ref": 96,
+"n_diff": 0
+},
+"SS_Srepegan_SrepeganTlutur.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 63,
+"n_diff": 0
+},
+"Ada2Mijil.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 240,
+"n_diff": 0
+},
+"Bukaraga.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 240,
+"n_diff": 0
+},
+"Candrasari-Grenteng-Rendeng.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 20,
+"n_ref": 313,
+"n_diff": 0
+},
+"DhenggungAsmaradana.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 10,
+"n_ref": 320,
+"n_diff": 0
+},
+"Dhudhakondhang.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 5,
+"n_ref": 80,
+"n_diff": 0
+},
+"JaladanaMadura.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 18,
+"n_ref": 281,
+"n_diff": 0
+},
+"Kembangmara-Singa2.pdf|0": {
+"ok": false,
+"two_col": false,
+"n_rows": 31,
+"n_ref": 675,
+"n_diff": 538
+},
+"LambangSalaga.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 296,
+"n_diff": 0
+},
+"MaduBranta.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 15,
+"n_ref": 242,
+"n_diff": 0
+},
+"Melok.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 296,
+"n_diff": 0
+},
+"SantiMulya.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 7,
+"n_ref": 109,
+"n_diff": 0
+},
+"SembawaGendhing-Sembawa-DhandhanggulaMaskentar.pdf|0": {
+"ok": true,
+"two_col": true,
+"n_rows": 26,
+"n_ref": 400,
+"n_diff": 0
+},
+"Sumarsih.pdf|0": {
+"ok": true,
+"two_col": false,
+"n_rows": 19,
+"n_ref": 304,
+"n_diff": 0
+}
+}

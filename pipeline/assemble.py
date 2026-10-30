@@ -7,9 +7,9 @@ import numpy as np
 
 MARK_CLASSES = {'gong', 'kenong', 'kempul', 'gong_suwuk', 'kethuk', 'garis'}
 
-# Row grouping in assemble_column. The defaults reproduce the original rules exactly; the bench sets the others.
+# Row grouping in assemble_column. K_TOL=0.35 (A) is on; FIT_N and HDIG_MID are off switches (see the bench results).
 ROW_TOL = 0.55    # row tolerance, in digit heights (the original rule, and the floor for K_TOL)
-K_TOL = 0.0       # A: > 0 -> tolerance = K_TOL x line pitch (never below ROW_TOL x digit height, never above 0.45 x pitch)
+K_TOL = 0.35      # A: > 0 -> tolerance = K_TOL x line pitch (never below ROW_TOL x digit height, never above 0.45 x pitch); 0 = original rule
 FIT_N = 0         # B: >= 2 -> a row's expected y at the next note follows the slope of its last FIT_N notes
 SLOPE_MAX = 0.1   # B: largest slope used (dy per dx, about 6 degrees); fixed before any tuning, not part of the grid
 HDIG_MID = False  # digit height from mid-octave digits only (octave dots make the other boxes taller)

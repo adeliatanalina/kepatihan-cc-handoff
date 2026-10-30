@@ -1,7 +1,7 @@
 """Grid over the row-grouping switches of assemble.py (K_TOL, FIT_N, HDIG_MID) on the Level-1 bench.
 
-The distorted pages are built ONCE, under the default constants (asserted), with the seeds of test_assemble_hw.py, so
-every cell scores exactly the same boxes. A cell then only changes assemble.py's constants and re-assembles.
+The distorted pages are built ONCE, under the original rules (baseline_rules(): K_TOL=0, FIT_N=0, HDIG_MID off,
+whatever assemble.py's defaults are), with the seeds of test_assemble_hw.py, so every cell scores exactly the same boxes. A cell then only changes assemble.py's constants and re-assembles.
 Every cell x strength goes to the CSV (SER, rows found/true, false / lost 2-column counts), not just the winner.
 The cell K_TOL=0, FIT_N=0, HDIG_MID=0 is the baseline (the original rules).
 
@@ -32,20 +32,20 @@ import assemble as A
 from assemble import MARK_CLASSES
 from eval_sequence import reference, score
 from snapshot_assemble import assemble_logged
-from test_assemble_hw import distort, LEVELS
+from test_assemble_hw import distort, LEVELS, baseline_rules
 
 CASES = []  # (file, page, level, detections, reference, true rows, clean page taken as two columns)
 
 
 def build_cases(gt, split, stride, seed):
-    assert A.K_TOL == 0 and A.FIT_N == 0 and not A.HDIG_MID, 'build the cases under the default constants'
     pages = [(f, p) for f, info in sorted(gt.items()) if info['split'] == split for p in info['pages'] if any(
         s['cls'] not in MARK_CLASSES for s in p['symbols'])][::stride]
-    for i, (f, p) in enumerate(pages):
-        syms = p['symbols']; ref = reference(syms)
-        rows_c, two_c = assemble_logged([{'cls': y['cls'], 'box': tuple(y['box'])} for y in syms])
-        for li, s in enumerate(LEVELS):
-            CASES.append((f, p['page'], s, distort(syms, s, np.random.default_rng([seed, i, li])), ref, len(rows_c), two_c))
+    with baseline_rules():  # the cases never depend on the defaults of assemble.py
+        for i, (f, p) in enumerate(pages):
+            syms = p['symbols']; ref = reference(syms)
+            rows_c, two_c = assemble_logged([{'cls': y['cls'], 'box': tuple(y['box'])} for y in syms])
+            for li, s in enumerate(LEVELS):
+                CASES.append((f, p['page'], s, distort(syms, s, np.random.default_rng([seed, i, li])), ref, len(rows_c), two_c))
     return len(pages)
 
 

@@ -24,7 +24,7 @@ Usage:
   python test_assemble_hw.py GT.json [--split train|val] [--limit N pages] [--seed 1] [--out per_page.csv]
          [--set NAME=VALUE ...]    set module-level constants of assemble.py (for tuning; e.g. --set K_TOL=0.3)
 """
-import argparse, ast, csv, json, os, sys
+import argparse, ast, contextlib, csv, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import assemble as A
@@ -33,6 +33,15 @@ from eval_sequence import reference, score
 from snapshot_assemble import assemble_logged
 
 LEVELS = (0.0, 0.25, 0.5, 0.75, 1.0)
+
+
+@contextlib.contextmanager
+def baseline_rules():
+    """The original row rules (K_TOL=0, FIT_N=0, HDIG_MID off), restored afterwards. Test pages are always built under
+    these, so changing assemble.py's defaults cannot change them."""
+    old = (A.K_TOL, A.FIT_N, A.HDIG_MID); A.K_TOL, A.FIT_N, A.HDIG_MID = 0.0, 0, False
+    try: yield
+    finally: A.K_TOL, A.FIT_N, A.HDIG_MID = old
 
 
 def distort(symbols, s, rng):
@@ -91,10 +100,12 @@ def run(gt, split, limit, seed, set_=(), stride=1):
     if limit: pages = pages[:limit]
     recs = []
     for i, (f, p) in enumerate(pages):
-        syms = p['symbols']; ref = reference(syms)
-        rows_c, two_c = assemble_logged([{'cls': y['cls'], 'box': tuple(y['box'])} for y in syms])
+        syms = p['symbols']
+        with baseline_rules():  # truth and distorted pages never depend on the rules being tested
+            ref = reference(syms)
+            rows_c, two_c = assemble_logged([{'cls': y['cls'], 'box': tuple(y['box'])} for y in syms])
         for li, s in enumerate(LEVELS):
-            dets = distort(syms, s, np.random.default_rng([seed, i, li]))
+            with baseline_rules(): dets = distort(syms, s, np.random.default_rng([seed, i, li]))
             rows_h, two_h = assemble_logged(dets)
             r = score([n for row in rows_h for n in row], ref)
             recs.append({'file': f, 'page': p['page'], 'level': s, 'n_ref': r['n_ref'], 'SER': r['SER'], 'rows_true': len(rows_c),
