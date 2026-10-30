@@ -11,10 +11,15 @@ the SER at s=0.75 and s=1.0; ties go to the smaller K_TOL, then the smaller FIT_
 
 Final choice on VAL (fixed before val was run; --split val runs final_choice instead of select). Cells: baseline
 (0, 0, 0) and the candidates (0.35, 4, 0) and (0.35, 0, 0), same strengths and seed scheme, all val pages (stride 1).
-A candidate is kept if its mean SER is not more than 0.3 points above the val baseline at ANY strength. Of the kept
-candidates take the lower mean of the SER at s=0.75 and s=1.0; if both are kept and those scores are within 0.5 points
-of each other, take the simpler (0.35, 0, 0). If neither is kept, report it; nothing is picked without Della.
-(False / lost 2-column counts are printed but are not part of this rule.)
+A candidate is kept if its mean SER is not more than 0.3 points above the val baseline at ANY strength AND its
+false-2-column and lost-2-column counts are not higher than the val baseline's at ANY strength (the same 2-column
+check as on train). Of the kept candidates take the lower mean of the SER at s=0.75 and s=1.0; if both are kept and
+those scores are within 0.5 points of each other, take the simpler (0.35, 0, 0). If neither is kept, report it;
+nothing is picked without Della.
+
+HDIG_MID (fixed before the result was read; judged on TRAIN, stride 3, for the pair of the final-choice cell, e.g.
+(0.35, 0, 1) against (0.35, 0, 0)): adopt it only if it lowers the mean of the SER at s=0.75 and s=1.0 by at least
+1.0 point AND is not more than 0.3 points worse at any strength. Otherwise it stays off and the result is only noted.
 
 Usage: python grid_assemble_hw.py GT.json --split train --stride 3 --out cache/bench/grid_train.csv [--append]
          [--kt 0,0.25,0.35,0.45] [--fit 0,3,4] [--mid 0]            (product of the three lists)
@@ -86,7 +91,7 @@ FINAL_MARGIN, FINAL_TIE = 0.003, 0.005  # 0.3 and 0.5 points of SER (see the hea
 
 
 def final_choice(rows):
-    """The val rule from the header. Needs the cells (0,0,0), (0.35,4,0) and (0.35,0,0) in rows."""
+    """The val rule from the header (SER margin and 2-column counts). Needs the cells (0,0,0), (0.35,4,0), (0.35,0,0) in rows."""
     get = lambda c, s: next(r for r in rows if (r['K_TOL'], r['FIT_N'], r['HDIG_MID']) == c and r['level'] == s)
     base, cands = (0.0, 0, 0), [(0.35, 4, 0), (0.35, 0, 0)]
     print(f'\n{"K_TOL":>5} {"FIT_N":>5} | SER mean % at s=0 .25 .5 .75 1.0 | rows/true s=1 | false 2-col | lost 2-col | worst gap to baseline')
@@ -94,8 +99,15 @@ def final_choice(rows):
         gap = max(get(c, s)['SER_mean'] - get(base, s)['SER_mean'] for s in LEVELS)
         print(f'{c[0]:5.2f} {c[1]:5d} | ' + ' '.join(f'{100 * get(c, s)["SER_mean"]:6.2f}' for s in LEVELS) +
               f' | {get(c, 1.0)["rows_ratio"]:.2f} | {[get(c, s)["false_2col"] for s in LEVELS]} | {[get(c, s)["lost_2col"] for s in LEVELS]} | {100 * gap:+.2f} pts')
-    keep = [c for c in cands if all(get(c, s)['SER_mean'] - get(base, s)['SER_mean'] <= FINAL_MARGIN + 1e-12 for s in LEVELS)]
-    if not keep: print('final choice: NO candidate is within 0.3 points of the baseline at every strength; report to Della'); return None
+    keep = []
+    for c in cands:
+        bad = []
+        if any(get(c, s)['SER_mean'] - get(base, s)['SER_mean'] > FINAL_MARGIN + 1e-12 for s in LEVELS): bad.append('SER more than 0.3 pts above baseline')
+        if any(get(c, s)['false_2col'] > get(base, s)['false_2col'] for s in LEVELS): bad.append('false 2-col up')
+        if any(get(c, s)['lost_2col'] > get(base, s)['lost_2col'] for s in LEVELS): bad.append('lost 2-col up')
+        print(f'{c}: ' + ('REJECTED: ' + ', '.join(bad) if bad else 'kept'))
+        if not bad: keep.append(c)
+    if not keep: print('final choice: NO candidate passes the val rule; report to Della'); return None
     sc = lambda c: np.mean([get(c, 0.75)['SER_mean'], get(c, 1.0)['SER_mean']])
     best = min(keep, key=sc)
     if len(keep) == 2 and abs(sc(keep[0]) - sc(keep[1])) <= FINAL_TIE + 1e-12: best = (0.35, 0, 0)
