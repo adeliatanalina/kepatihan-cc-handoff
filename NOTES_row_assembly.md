@@ -9,7 +9,8 @@ All numbers come from files in `cache/` (committed) produced by the scripts name
 ## What was changed (`pipeline/assemble.py`, all switchable)
 - A, `K_TOL = 0.35` (on): tolerance = 0.35 x line pitch, never below the old rule, never above 0.45 x pitch. Chosen on val by a rule fixed beforehand (`pipeline/grid_assemble_hw.py` header). Val SER %, baseline / A / A+B: s=0.25 4.39 / 4.33 / 4.97; s=0.75 16.38 / 9.72 / 9.84; s=1.0 26.57 / 15.88 / 15.08.
 - B, `FIT_N` (off): rejected on val (0.58 points worse than baseline at s=0.25, limit 0.3). `HDIG_MID` (off): no gain (threshold 1.0 point).
-- C, `C_TOL` (off until its grid is run), `COLUMN_MODE` ('auto' default, 'single' available).
+- C, `C_TOL` (off): tested against A through the full `assemble()` in both column modes (`pipeline/grid_c_hw.py`, rule frozen first, `cache/bench/gridC_train.txt`). No cell passed the 1.0-point adoption threshold (best kept cell 0.35 / gap 12: GAP score 14.64% vs 14.60% for A alone in `single` mode), so C stays off; the code stays as a switch.
+- `COLUMN_MODE` ('auto' default, 'single' available). On the wide-gap single-column test pages (GAP) `single` roughly halves the SER compared with `auto` (A rules: 14.60% vs 28.77%, mean of s=0.75 and s=1.0 over three offsets), because `auto` splits 718 of 1800 of them into two columns. Cost on Level-1 pages that contain the 2 real two-column pages of the subset: L1 SER at s=0 1.04% -> 2.09%.
 
 ## Known limitation: the one/two-column decision (`_assemble_cols`)
 Column bench (`pipeline/test_assemble_cols_hw.py`, train, seed 1; frozen before running; results in `cache/bench/cols_train_*.txt`):
