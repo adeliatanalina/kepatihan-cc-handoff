@@ -1,0 +1,15 @@
+1. three separate processes per photo and reader: raw output files byte-identical?
+   R7 W4P1: sha256 ['f88322b0dc', 'f88322b0dc', 'f88322b0dc'], 120 detections -> IDENTICAL
+   R7 W7P2: sha256 ['30afc01503', '30afc01503', '30afc01503'], 159 detections -> IDENTICAL
+   S0 W4P1: sha256 ['a626011e35', 'a626011e35', 'a626011e35'], 80 detections -> IDENTICAL
+   S0 W7P2: sha256 ['6a30604f8c', '6a30604f8c', '6a30604f8c'], 139 detections -> IDENTICAL
+2. three reads inside one process (R7):
+   R7 W4P1: IDENTICAL
+   R7 W7P2: IDENTICAL
+3. R7 detections equal to the final-evaluation cache (cache/detections/photos_R7/):
+   W4P1: equal
+   W7P2: equal
+informational: R7 W4P1 with torch pinned to 1 thread instead of 8:
+   23 of 120 detections differ in the last bits (max box difference 6.8e-05 px)
+
+RESULT: PASS: same model + same photo -> identical output
