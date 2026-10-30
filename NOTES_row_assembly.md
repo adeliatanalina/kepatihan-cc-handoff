@@ -22,6 +22,23 @@ Column bench (`pipeline/test_assemble_cols_hw.py`, train, seed 1; frozen before 
 
 Aligned rows cannot tell two columns from one column with a wide gap by geometry alone: the best single threshold on the existing cue gains +0.36 (split positives minus split negatives) against +0.33 now, and for large offsets the cue is no better than chance (AUC 0.36 to 0.57). A real fix needs a cue outside the boxes (printed vertical rule, section labels). All 21 handwritten sheets are single-column (their source PDFs are), so for the photos the risk is false splits; `COLUMN_MODE = 'single'` removes it. A known effect: on the 4 train pages KembangMayang, KembangWijaya-Kusuma, Kombangmara, Sekarteja (two real columns taken as one) A joins 9 left-column lines to right-column lines; no score change today.
 
+## Final evaluation on the 21 photos (protocol committed first: `scripts/final_eval_assembly.py`, `scripts/cache_final_detections.py`)
+One detection run (R7, CPU), cached in `cache/detections/photos_R7/` and `print_R7/`; all variants scored on the same boxes; results in `cache/final_eval/`. Final evaluation of this round: later assembly changes go to new writers.
+
+| Handwriting, SER % mean / median | all 21 | writers 5+7 (6) |
+|---|---|---|
+| base_auto (original rules) | 27.92 / 26.83 | 14.45 / 16.03 |
+| A_auto | 24.01 / 22.48 | 4.07 / 3.37 |
+| AB_auto (ablation, not adopted) | 23.48 / 17.46 | 4.34 / 4.17 |
+| base_single | 25.40 / 22.50 | 14.45 / 16.03 |
+| A_single | 18.22 / 10.71 | 4.07 / 3.37 |
+
+- PRIMARY, A_auto vs base_auto: gain +3.91 points (95% CI +1.04 to +7.26), 9 better / 3 worse / 9 equal, sign p = 0.146 -> NOT significant under the pre-registered rule (p < 0.05 and CI excluding 0). Writers 5+7: +10.38 (CI +3.19 to +17.83), 4 / 0 / 2, p = 0.125 -> not significant (with 4 non-tied photos the sign test cannot go below 0.125).
+- SECONDARY (single mode, justified by the source PDFs): A_single vs base_single +7.18 (CI +2.75 to +12.18), 11 / 2 / 8, p = 0.022 -> significant under the rule. Labelled secondary; the primary was not significant.
+- ABLATION: A+B vs A +0.54 (CI -0.49 to +1.62), p = 1.0: B adds nothing.
+- `single` differs from `auto` on 4 photos only (W4P1, W4P3, W6P1, W6P3), the sheets where `auto` takes the page as two columns. W6P1 is worse under A than under the baseline in single mode (17.4 vs 5.8); under A in auto mode 3 photos are worse (W1P2 -3.1, W4P1 -1.3, W6P3 -6.8).
+- Print (43 test pages): A_auto is identical to the baseline on all 43 pages, clean and degraded (1.42% / 2.01%); `single` costs print about 1.2 points (2.64% / 3.23%) because of the real two-column pages; A+B is slightly worse on 2 degraded pages.
+
 ## Reproduce
 ```
 .venv/bin/python pipeline/snapshot_assemble.py GT.json out.json --compare cache/snapshots/baseline.json   # print pages, 310/377 exact

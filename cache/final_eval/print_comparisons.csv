@@ -1,0 +1,9 @@
+label,tested,reference,cond,better,worse,equal,mean_gain
+PRIMARY,A_auto,base_auto,clean,0,0,43,0.0
+PRIMARY,A_auto,base_auto,degraded,0,0,43,0.0
+SECONDARY (single mode),A_single,base_single,clean,0,1,42,-0.05232558139534884
+SECONDARY (single mode),A_single,base_single,degraded,0,1,42,-0.05232558139534884
+"ABLATION, not adopted",AB_auto,A_auto,clean,0,0,43,0.0
+"ABLATION, not adopted",AB_auto,A_auto,degraded,0,2,41,-0.07402786931550702
+"ABLATION, not adopted",AB_auto,base_auto,clean,0,0,43,0.0
+"ABLATION, not adopted",AB_auto,base_auto,degraded,0,2,41,-0.07402786931550702
