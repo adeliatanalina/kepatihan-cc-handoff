@@ -22,10 +22,11 @@ Column bench (`pipeline/test_assemble_cols_hw.py`, train, seed 1; frozen before 
 
 Aligned rows cannot tell two columns from one column with a wide gap by geometry alone: the best single threshold on the existing cue gains +0.36 (split positives minus split negatives) against +0.33 now, and for large offsets the cue is no better than chance (AUC 0.36 to 0.57). A real fix needs a cue outside the boxes (printed vertical rule, section labels). All 21 handwritten sheets are single-column (their source PDFs are), so for the photos the risk is false splits; `COLUMN_MODE = 'single'` removes it. A known effect: on the 4 train pages KembangMayang, KembangWijaya-Kusuma, Kombangmara, Sekarteja (two real columns taken as one) A joins 9 left-column lines to right-column lines; no score change today.
 
-## Final evaluation on the 21 photos (protocol committed first: `scripts/final_eval_assembly.py`, `scripts/cache_final_detections.py`)
-One detection run (R7, CPU), cached in `cache/detections/photos_R7/` and `print_R7/`; all variants scored on the same boxes; results in `cache/final_eval/`. Final evaluation of this round: later assembly changes go to new writers.
+## Final evaluation on the 21 photos
+Protocol committed first (`scripts/final_eval_assembly.py`, `scripts/cache_final_detections.py`, commit 05d8a53), before any detection was cached and before any variant was scored. One detection run (R7: orientation from the printed-only model, fine-tuned model detects, CPU), cached in `cache/detections/photos_R7/` and `print_R7/`; all variants scored on the same boxes; results in `cache/final_eval/`. This is the final evaluation of this assembly round: later assembly changes are evaluated on new writers, not on these 21 photos again.
 
-| Handwriting, SER % mean / median | all 21 | writers 5+7 (6) |
+### Handwriting, SER % (mean / median)
+| Variant | all 21 | writers 5+7 (6 photos) |
 |---|---|---|
 | base_auto (original rules) | 27.92 / 26.83 | 14.45 / 16.03 |
 | A_auto | 24.01 / 22.48 | 4.07 / 3.37 |
@@ -33,11 +34,75 @@ One detection run (R7, CPU), cached in `cache/detections/photos_R7/` and `print_
 | base_single | 25.40 / 22.50 | 14.45 / 16.03 |
 | A_single | 18.22 / 10.71 | 4.07 / 3.37 |
 
-- PRIMARY, A_auto vs base_auto: gain +3.91 points (95% CI +1.04 to +7.26), 9 better / 3 worse / 9 equal, sign p = 0.146 -> NOT significant under the pre-registered rule (p < 0.05 and CI excluding 0). Writers 5+7: +10.38 (CI +3.19 to +17.83), 4 / 0 / 2, p = 0.125 -> not significant (with 4 non-tied photos the sign test cannot go below 0.125).
-- SECONDARY (single mode, justified by the source PDFs): A_single vs base_single +7.18 (CI +2.75 to +12.18), 11 / 2 / 8, p = 0.022 -> significant under the rule. Labelled secondary; the primary was not significant.
-- ABLATION: A+B vs A +0.54 (CI -0.49 to +1.62), p = 1.0: B adds nothing.
-- `single` differs from `auto` on 4 photos only (W4P1, W4P3, W6P1, W6P3), the sheets where `auto` takes the page as two columns. W6P1 is worse under A than under the baseline in single mode (17.4 vs 5.8); under A in auto mode 3 photos are worse (W1P2 -3.1, W4P1 -1.3, W6P3 -6.8).
-- Print (43 test pages): A_auto is identical to the baseline on all 43 pages, clean and degraded (1.42% / 2.01%); `single` costs print about 1.2 points (2.64% / 3.23%) because of the real two-column pages; A+B is slightly worse on 2 degraded pages.
+### Pre-registered comparisons (gain = reference minus tested, in points; positive = tested is better)
+Rule: significant only if the exact two-sided sign test gives p < 0.05 AND the 95% bootstrap interval of the mean gain (10,000 resamples, seed 1) excludes 0.
+
+| Comparison | Subset | Mean gain (95% CI) | better / worse / equal | sign p | Verdict |
+|---|---|---|---|---|---|
+| PRIMARY: A_auto vs base_auto | all 21 | +3.91 (+1.04 to +7.26) | 9 / 3 / 9 | 0.146 | **not significant** |
+| PRIMARY | writers 5+7 | +10.38 (+3.19 to +17.83) | 4 / 0 / 2 | 0.125 | not significant |
+| SECONDARY: A_single vs base_single | all 21 | +7.18 (+2.75 to +12.18) | 11 / 2 / 8 | 0.022 | **significant** (secondary, photo-only) |
+| SECONDARY | writers 5+7 | +10.38 (+3.19 to +17.83) | 4 / 0 / 2 | 0.125 | not significant |
+| ABLATION, not adopted: AB_auto vs A_auto | all 21 | +0.54 (-0.49 to +1.62) | 6 / 5 / 10 | 1.000 | not significant |
+| ABLATION: AB_auto vs A_auto | writers 5+7 | -0.27 (-1.37 to +0.80) | 1 / 2 / 3 | 1.000 | not significant |
+| ABLATION: AB_auto vs base_auto | all 21 | +4.45 (+1.36 to +7.92) | 13 / 5 / 3 | 0.096 | not significant |
+| ABLATION: AB_auto vs base_auto | writers 5+7 | +10.11 (+3.59 to +17.61) | 5 / 0 / 1 | 0.062 | not significant |
+
+With 4 non-tied photos the sign test cannot go below p = 0.125, so the writers 5+7 subset cannot reach significance by construction.
+
+### The 4 photos where `auto` becomes `single` (the only photos where the two modes differ; the sheets where `auto` takes the page as two columns), SER %
+| Photo | base_auto | base_single | A_auto | A_single |
+|---|---|---|---|---|
+| W4P1 | 51.2 | 41.2 | 52.5 | 3.8 |
+| W4P3 | 37.5 | 23.4 | 34.4 | 1.6 |
+| W6P1 | 34.8 | 5.8 | 34.8 | 17.4 |
+| W6P3 | 52.3 | 52.3 | 59.1 | 36.4 |
+
+### Regressions
+- **W6P1 in single mode:** A is worse than the original rules (17.4 vs 5.8, 11.6 points). Not investigated (no further assembly changes in this round).
+- **A in auto mode, 3 photos worse:** W1P2 (40.0 -> 43.1), W4P1 (51.2 -> 52.5), W6P3 (52.3 -> 59.1; the show-through page).
+- Only 12 of 21 photos change at all between base_auto and A_auto; the largest gains are W5P2 (+26.8), W5P1 (+16.3), W7P2 (+10.2), W2P2 (+10.1), W7P1 (+9.0).
+
+### Print (43 test pages, same cached R7 boxes), SER % mean / median
+| Variant | clean | degraded |
+|---|---|---|
+| base_auto | 1.42 / 0.00 | 2.01 / 0.00 |
+| A_auto | 1.42 / 0.00 | 2.01 / 0.00 |
+| AB_auto | 1.42 / 0.00 | 2.08 / 0.00 |
+| base_single | 2.64 / 0.00 | 3.23 / 0.00 |
+| A_single | 2.69 / 0.00 | 3.28 / 0.00 |
+
+Pages better / worse / equal: A_auto vs base_auto 0 / 0 / 43 (clean) and 0 / 0 / 43 (degraded); A_single vs base_single 0 / 1 / 42 in both conditions (mean -0.05); AB_auto vs A_auto 0 / 0 / 43 (clean) and 0 / 2 / 41 (degraded, mean -0.07). `single` costs print about 1.2 points because of the real two-column pages, so it is a photo-only setting.
+
+### Conclusion
+- The primary comparison (A vs the original rules, `auto`) is **not significant** by the pre-registered rule: the mean gain is +3.91 points and the interval excludes 0, but the sign test gives p = 0.146 (9 better, 3 worse, 9 equal).
+- `single` mode is **significant (p = 0.022) but secondary and photo-only**: it rests on the source PDFs being single-column, it costs print about 1.2 points, it changes only 4 photos, and it has a regression on W6P1.
+- **B and C were not adopted** (B: no gain on val and ablation; C: no cell reached the 1.0-point threshold on synthetic data). Both remain as off switches in `assemble.py`.
+- This is one fixed detection sample; the detector varies between runs. Further evidence for A needs new writers (below).
+
+## New-writers test: pre-registration (written 30 Oct 2026, before any new sheet exists)
+Status: DRAFT until the open items are settled; it must be final and committed before the first new sheet is photographed. After that nothing below is changed.
+
+**Code frozen.** `pipeline/assemble.py` is not changed until the new-writer photos exist (last changed in commit 9aee3ca; A is the default `K_TOL = 0.35`; `FIT_N = 0`, `HDIG_MID = False`, `C_TOL = 0`). The evaluation script (`scripts/new_writers_eval.py`, to be written from `scripts/final_eval_assembly.py`) is committed before the photos exist. No model, constant, orientation rule or scorer is changed after seeing any new photo.
+
+**Songs.** Test-split songs that are not among the 21 already used. All 21 used songs are in the test split (manifest), so 22 of the 43 test songs are eligible: `data/new_writers_eligible_songs.csv` (17 pelog, 5 slendro; notes per song min 61, median 241, max 675; all single-page). Songs whose source PDF is two-column are excluded; this is decided by eye from the PDF and written down before the first sheet is photographed. New sheets are copies of single-column test songs.
+- OPEN ITEM, to settle before collection: only 4 of the 22 songs have 130 notes or fewer (the 21 sheets had 41 to 129 notes). Either complete copies of long songs are accepted, or a partial-copy rule (for example the first N lines, with the reference truncated identically) is written here first.
+
+**Writers and sheets.** Writers who wrote none of the 21 sheets; split by writer, never by page. Photos are taken like the 21 (phone photo, one sheet per photo, jpg, no editing) and the same file goes to every system. Planning note, not a rule: an exact two-sided sign test can only reach p < 0.05 with at least 6 non-tied photos all in one direction (n = 5 gives at best 0.0625); 9 of 21 photos were ties last time, so at least 15 photos (for example 5 writers x 3 sheets) is the sensible minimum. The photo-to-song list is written by whoever collects the sheets and checked before any scoring (the first list had 4 swapped pairs, see CHANGES_2026-10-25.md). No photo is excluded after results exist; the only exclusion is a photo too unreadable for a person, with the reason recorded before any system is run.
+
+**Systems** (all scored on identical cached detections, written once in `cache/detections/new_writers_R7/` and never overwritten):
+- **S1, the system under test:** fine-tuned model (md5 2e3fc8e34bf27964af1976cb08fc3c69), page orientation chosen by the printed-only model (R7), CPU, conf 0.25, `assemble.py` as committed (A on) with **`COLUMN_MODE = 'single'`** (new sheets are copies of single-column test songs).
+- **S0, the original pipeline:** printed-only model (md5 a07065a5448976291b77d40f4d91a6a7), its own orientation choice, original rules (`K_TOL = 0`, `FIT_N = 0`, `COLUMN_MODE = 'auto'`), i.e. the "Printed-only model" row of README section 3. (Assumption to confirm before collection; the alternative reading, fine-tuned detections with the original rules, is the secondary S1' below.)
+- **ChatGPT:** the same prompt as for the 21 sheets (`PROMPT` in `pipeline/vlm_eval.py`, print it with `--print_prompt` and save it next to the answers), same model as before (GPT-6 medium; if it is no longer available, record the actual model), one new chat per photo, raw replies kept, only the trailing backslash removed, parsed with `vlm_eval.parse`. The official metric is unchanged (`.^` tokens are not removed; removing them is a labelled sensitivity check only).
+
+**Comparisons.**
+- **PRIMARY: S1 vs S0.**
+- **Secondary, labelled: S1 vs ChatGPT.**
+- Secondary, labelled: S1 vs S1' (fine-tuned + R7 + original rules, `auto`), the assembly-only effect.
+- Per photo: SER (note + octave edit distance against the source PDF, `hw_eval.score_folder`, the same as for the 21). Reported descriptively, not tested: octave error, gong / kenong / kempul F1, exact-gatra share.
+- Statistics, the same as for the 21: gain = SER(reference) - SER(tested) per photo; better / worse / equal; exact two-sided sign test on the photos with a nonzero gain; 95% bootstrap interval of the mean gain (10,000 resamples of photos, seed 1). Significant only if p < 0.05 AND the interval excludes 0; otherwise reported as not significant, whichever way the numbers go. All photos are reported, ties included.
+- Sensitivity check, not part of the rule: the same interval with writers as the resampling unit (photos of one writer are not independent), and the per-writer mean gain.
+- Print is re-reported next to handwriting (43 test pages, clean and degraded); with the code unchanged it equals `cache/final_eval` (A_auto 1.42 / 2.01; the `single` setting costs print about 1.2 points and is used for photos only).
 
 ## Reproduce
 ```
