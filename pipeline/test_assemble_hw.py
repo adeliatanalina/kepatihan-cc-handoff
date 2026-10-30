@@ -80,13 +80,14 @@ def distort(symbols, s, rng):
     return dets
 
 
-def run(gt, split, limit, seed, set_=()):
+def run(gt, split, limit, seed, set_=(), stride=1):
     for kv in set_:
         k, v = kv.split('=', 1)
         if not hasattr(A, k): sys.exit(f'assemble.py has no constant {k}')
         setattr(A, k, ast.literal_eval(v))
     pages = [(f, p) for f, info in sorted(gt.items()) if info['split'] == split for p in info['pages'] if any(
         s['cls'] not in MARK_CLASSES for s in p['symbols'])]
+    pages = pages[::stride]  # every stride-th page of the sorted list: a fixed subset for quick tuning runs
     if limit: pages = pages[:limit]
     recs = []
     for i, (f, p) in enumerate(pages):
@@ -117,9 +118,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('gt'); ap.add_argument('--split', default='train', choices=['train', 'val'])
     ap.add_argument('--limit', type=int, default=0); ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--stride', type=int, default=1, help='use every N-th page (after sorting)')
     ap.add_argument('--out', default=None); ap.add_argument('--set', nargs='*', default=[])
     a = ap.parse_args()
-    recs = run(json.load(open(a.gt)), a.split, a.limit, a.seed, a.set)
+    recs = run(json.load(open(a.gt)), a.split, a.limit, a.seed, a.set, a.stride)
     print(f'split={a.split} seed={a.seed} set={a.set}'); summarise(recs)
     if a.out:
         with open(a.out, 'w', newline='') as fh:
