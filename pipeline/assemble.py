@@ -7,6 +7,13 @@ import numpy as np
 
 MARK_CLASSES = {'gong', 'kenong', 'kempul', 'gong_suwuk', 'kethuk', 'garis'}
 
+# Row grouping in assemble_column. The defaults reproduce the original rules exactly; the bench sets the others.
+ROW_TOL = 0.55    # row tolerance, in digit heights (the original rule, and the floor for K_TOL)
+K_TOL = 0.0       # A: > 0 -> tolerance = K_TOL x line pitch (never below ROW_TOL x digit height, never above 0.45 x pitch)
+FIT_N = 0         # B: >= 2 -> a row's expected y at the next note follows the slope of its last FIT_N notes
+SLOPE_MAX = 0.1   # B: largest slope used (dy per dx, about 6 degrees); fixed before any tuning, not part of the grid
+HDIG_MID = False  # digit height from mid-octave digits only (octave dots make the other boxes taller)
+
 
 def split_note(cls):
     if cls == 'pin': return '.', ''
@@ -136,12 +143,25 @@ def _assemble_cols(dets):
     return assemble_column(dets)
 
 
+def line_pitch(notes, xc, yc, hdig):
+    """Typical distance between neighbouring lines: for each note, the vertical distance to the nearest note of
+    another line at about the same x (|dx| < 1.5 digit heights, |dy| > 1 digit height); median over notes.
+    None when fewer than 5 notes have such a neighbour (then the caller keeps the original tolerance)."""
+    X = np.array([xc(d) for d in notes]); Y = np.array([yc(d) for d in notes]); out = []
+    for i in range(len(notes)):
+        dy = np.abs(Y - Y[i])[(np.abs(X - X[i]) < 1.5 * hdig) & (np.abs(Y - Y[i]) > hdig)]
+        if len(dy): out.append(float(dy.min()))
+    return float(np.median(out)) if len(out) >= 5 else None
+
+
 def assemble_column(dets):
     notes = [d for d in dets if d['cls'] not in MARK_CLASSES]
     marks = [d for d in dets if d['cls'] in MARK_CLASSES]
     if not notes: return []
     # typical digit height -> row tolerance (pins are small, so use digits only)
-    hs = [d['box'][3] - d['box'][1] for d in notes if d['cls'] != 'pin']
+    digs = [d for d in notes if d['cls'] != 'pin']
+    mid = [d for d in digs if '_' not in d['cls']] if HDIG_MID else []
+    hs = [d['box'][3] - d['box'][1] for d in (mid or digs)]
     hdig = float(np.median(hs)) if hs else 20.0
     # vertical centre of the digit BODY (octave dots extend the box up or down, so correct for them)
     def yc(d):
@@ -150,14 +170,26 @@ def assemble_column(dets):
         if d['cls'].endswith('_high'): return y1 - hdig / 2
         return (y0 + y1) / 2
     xc = lambda d: (d['box'][0] + d['box'][2]) / 2
+    tol = ROW_TOL * hdig
+    if K_TOL > 0:  # A: handwritten lines drift more than printed ones, but never by half the line spacing
+        pitch = line_pitch(notes, xc, yc, hdig)
+        if pitch: tol = max(tol, min(K_TOL * pitch, 0.45 * pitch))
+    def expected_y(r, x):
+        """y where row r should be at x: its last note's y, moved along the slope of its last FIT_N notes (B)."""
+        last = r[-1]
+        if FIT_N < 2 or len(r) < 2: return yc(last)
+        t = r[-FIT_N:]; xs = [xc(d) for d in t]
+        if max(xs) - min(xs) < 0.5 * hdig: return yc(last)
+        slope = float(np.clip(np.polyfit(xs, [yc(d) for d in t], 1)[0], -SLOPE_MAX, SLOPE_MAX))
+        return yc(last) + slope * (x - xc(last))
     # follow each line left->right so slightly curved / keystoned lines (phone photos) stay together
     rows = []  # each: list of notes, tracked by the y of its last note
     for d in sorted(notes, key=xc):
-        best, bd = None, 0.55 * hdig
+        best, bd = None, tol
         for r in rows:
             last = r[-1]
             if xc(d) - xc(last) < 0.2 * hdig: continue  # same x as last note -> different line
-            dy = abs(yc(d) - yc(last))
+            dy = abs(yc(d) - expected_y(r, xc(d)))
             if dy < bd: best, bd = r, dy
         if best is None: rows.append([d])
         else: best.append(d)
