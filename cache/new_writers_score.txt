@@ -1,0 +1,11 @@
+
+================ NEW WRITERS: 18 photos, 6 writers, SER % ================
+         S1: mean  24.65  median  11.44 | octave wrong   6.0% | exact gatra  68.6% | F1 gong/kenong/kempul 0.78/0.83/0.87
+         S0: mean  57.19  median  60.00 | octave wrong  17.3% | exact gatra   6.7% | F1 gong/kenong/kempul 0.58/0.55/0.41
+        S1': mean  25.28  median  11.88 | octave wrong   6.6% | exact gatra  67.4% | F1 gong/kenong/kempul 0.79/0.82/0.83
+    ChatGPT: mean   4.42  median   1.56 | octave wrong   1.7% | exact gatra  77.8% | F1 gong/kenong/kempul 0.96/0.92/0.70
+   PRIMARY: S1 vs S0: gain +32.54 pts (95% CI +19.22 to +44.43); better 15 / worse 3 / equal 0; sign p = 0.008; SIGNIFICANT  [sensitivity, writers resampled: +14.88 to +49.16; per-writer mean gain W10: -2.4, W11: +16.9, W12: +62.8, W13: +48.1, W8: +25.2, W9: +44.7]
+   SECONDARY: S1 vs ChatGPT: gain -20.22 pts (95% CI -32.45 to -9.24); better 0 / worse 15 / equal 3; sign p = 0.000; SIGNIFICANT  [sensitivity, writers resampled: -37.47 to -5.76; per-writer mean gain W10: -56.9, W11: -38.5, W12: -3.1, W13: -4.9, W8: -7.3, W9: -10.7]
+   SECONDARY (assembly-only effect): S1 vs S1': gain +0.64 pts (95% CI -1.19 to +2.41); better 5 / worse 2 / equal 11; sign p = 0.453; not significant  [sensitivity, writers resampled: +0.12 to +1.45; per-writer mean gain W10: +0.5, W11: +0.5, W12: +2.6, W13: +0.0, W8: +0.0, W9: +0.2]
+
+PRINT (43 test pages, A rules, auto mode): clean: mean 1.42 median 0.00 | degraded: mean 2.01 median 0.00
