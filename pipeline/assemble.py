@@ -17,6 +17,10 @@ C_TOL = 0.0       # C: > 0 -> after tracking, join row pieces that continue each
 C_MAXGAP = 0      # C: widest gap a join may bridge, in digit heights (0 = no limit)
 C_FIT = 6         # C: notes at each piece end used to predict its y across the gap; fixed before tuning, not part of the grid
 COLUMN_MODE = 'auto'  # 'auto' = decide one / two columns (_assemble_cols); 'single' = always one column (sheets known to be single-column)
+ASSEMBLER = 'rules'   # S2: 'rules' = the tracking loop of assemble_column; 'learned' = the learned next-note linker (pipeline/linker.py)
+LINK_TAU = 0.5        # learned: link probability threshold of the decoding
+LINK_LAMBDA = 0.0     # learned: prior bonus per row whose length is a positive multiple of 4 (gatra); 0 = no prior
+ROW_ORDER = 'median'  # order of the rows: 'median' = median y of the notes (original), 'leftmost' = y of the leftmost note
 
 
 def split_note(cls):
@@ -223,19 +227,23 @@ def assemble_column(dets):
         if max(xs) - min(xs) < 0.5 * hdig: return yc(last)
         slope = float(np.clip(np.polyfit(xs, [yc(d) for d in t], 1)[0], -SLOPE_MAX, SLOPE_MAX))
         return yc(last) + slope * (x - xc(last))
-    # follow each line left->right so slightly curved / keystoned lines (phone photos) stay together
-    rows = []  # each: list of notes, tracked by the y of its last note
-    for d in sorted(notes, key=xc):
-        best, bd = None, tol
-        for r in rows:
-            last = r[-1]
-            if xc(d) - xc(last) < 0.2 * hdig: continue  # same x as last note -> different line
-            dy = abs(yc(d) - expected_y(r, xc(d)))
-            if dy < bd: best, bd = r, dy
-        if best is None: rows.append([d])
-        else: best.append(d)
-    if C_TOL > 0 and pitch: rows = join_pieces(rows, xc, yc, hdig, max(tol, min(C_TOL * pitch, 0.45 * pitch)))
-    rows.sort(key=lambda r: float(np.median([yc(d) for d in r])))
+    if ASSEMBLER == 'learned':  # S2: rows from the learned next-note links (detections only; see pipeline/linker.py)
+        import linker
+        rows = linker.link_rows(dets, LINK_TAU, LINK_LAMBDA)
+    else:
+        # follow each line left->right so slightly curved / keystoned lines (phone photos) stay together
+        rows = []  # each: list of notes, tracked by the y of its last note
+        for d in sorted(notes, key=xc):
+            best, bd = None, tol
+            for r in rows:
+                last = r[-1]
+                if xc(d) - xc(last) < 0.2 * hdig: continue  # same x as last note -> different line
+                dy = abs(yc(d) - expected_y(r, xc(d)))
+                if dy < bd: best, bd = r, dy
+            if best is None: rows.append([d])
+            else: best.append(d)
+        if C_TOL > 0 and pitch: rows = join_pieces(rows, xc, yc, hdig, max(tol, min(C_TOL * pitch, 0.45 * pitch)))
+    rows.sort(key=(lambda r: yc(min(r, key=xc))) if ROW_ORDER == 'leftmost' else (lambda r: float(np.median([yc(d) for d in r]))))
     out_rows = []
     for r in rows:
         r.sort(key=lambda d: d['box'][0])

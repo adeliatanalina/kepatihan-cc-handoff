@@ -74,6 +74,20 @@ def main():
             if s == 0.0: cnt_ok &= (n_true == len(row_of) - len(set(row_of.values())) and n_found == n_true)
     check('strength 0: positives = notes - rows and every true link is a candidate', cnt_ok)
     for s, (found, tot_) in cov.items(): check(f'strength {s}: candidate window covers >= 97% of the true links', found / tot_ >= 0.97, f'({100 * found / tot_:.2f}%)')
+    # 5. training and prediction see the same representation (amendment S2-A3): the boxes assemble_column receives from assemble()
+    #    equal what make_pair_data feeds to pair_features (distorted page, then estimate_skew + _rotate)
+    import make_pair_data as M
+    same = True; seen = {}
+    real = A.assemble_column
+    def capture(d): seen['dets'] = d; return real(d)
+    for k, (f, p) in enumerate(pages[:6]):
+        with T.baseline_rules(): dets = P.distort_ids(p['symbols'], 0.75, np.random.default_rng([11, k]))
+        plain = [{'cls': q['cls'], 'box': q['box']} for q in dets]; mine = A._rotate(dets, A.estimate_skew(plain))
+        A.assemble_column = capture; A.COLUMN_MODE = 'single'
+        try: A.assemble(plain)
+        finally: A.assemble_column = real; A.COLUMN_MODE = 'auto'
+        same &= len(seen['dets']) == len(mine) and all(a['cls'] == b['cls'] and np.allclose(a['box'], b['box']) for a, b in zip(seen['dets'], mine))
+    check('the page the linker sees at prediction time equals the page it was trained on (deskewed), 6 pages', same)
     print('RESULT:', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 
 

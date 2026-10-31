@@ -14,6 +14,7 @@ import argparse, json, multiprocessing as mp, os, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
+import assemble as A
 from assemble import MARK_CLASSES
 import pair_data as P
 import test_assemble_hw as T
@@ -42,6 +43,8 @@ def build(job):
             dy = {'aligned': 0.0, 'small': float(rng.uniform(3, 7)), 'large': float(rng.uniform(0.25, 0.75) * pitch)}[cat]
             syms = C.insert_gap(syms, G, dy)
         dets = P.distort_ids(syms, s, np.random.default_rng([SEED, base + k, d, 1]))
+    # as at prediction time: assemble() deskews the boxes before assemble_column (amendment S2-A3)
+    dets = A._rotate(dets, A.estimate_skew([{'cls': q['cls'], 'box': q['box']} for q in dets]))
     pairs, X = P.pair_features(dets); y, n_true, n_found = P.link_labels(dets, pairs, row_of, rank_of)
     return X, y, {'file': f, 'page': p['page'], 'draw': d, 's': s, 'gap': gap, 'offset': cat, 'n_dets': len(dets), 'n_true': n_true, 'n_found': n_found,
                   'n_pairs': len(pairs), 'sec': round(time.time() - t0, 2)}
