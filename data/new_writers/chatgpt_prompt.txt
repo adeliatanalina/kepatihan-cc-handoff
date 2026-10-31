@@ -1,0 +1,12 @@
+This photo shows a page of Javanese gamelan notation (kepatihan / balungan).
+Transcribe ONLY the notation, row by row, top to bottom, left to right. Ignore the title, section names and lyrics.
+
+Write one notation row per line, notes separated by single spaces. Use exactly this format for each note:
+- the digit 1-7, or a dot . for a rest (pin)
+- add ' right after the digit if it has a dot ABOVE (high octave), e.g. 1'
+- add , right after the digit if it has a dot BELOW (low octave), e.g. 6,
+- put the note in parentheses if it is circled (gong), e.g. (5,)
+- add ^ after the note if it has an arc above it like a frown (kenong), e.g. 2^
+- add v after the note if it has an arc above it like a smile (kempul), e.g. 3v
+- add + after the note if it has a small + mark (kethuk)
+Output only the transcription lines, with no explanation.
