@@ -1,0 +1,14 @@
+
+VAL all: links: 36174 | positive: 4735 | auc: 0.9991 | ap: 0.9832 | top1 model: 98.52% (4665/4735) | top1 min |res_A|: 59.39% (2812/4735) | top1 nearest in x: 68.55% (3246/4735) | row-end notes with best p < 0.5: 87.2% of 125 | precision/recall @0.5: 97.3% / 98.9%
+
+VAL strength 0.25: links: 6204 | positive: 765 | auc: 1.0000 | ap: 0.9998 | top1 model: 99.87% (764/765) | top1 min |res_A|: 56.73% (434/765) | top1 nearest in x: 74.90% (573/765) | row-end notes with best p < 0.5: 85.7% of 7 | precision/recall @0.5: 99.7% / 99.7%
+
+VAL strength 0.5: links: 10851 | positive: 1423 | auc: 0.9994 | ap: 0.9827 | top1 model: 98.59% (1403/1423) | top1 min |res_A|: 60.51% (861/1423) | top1 nearest in x: 69.22% (985/1423) | row-end notes with best p < 0.5: 91.3% of 23 | precision/recall @0.5: 97.3% / 99.5%
+
+VAL strength 0.75: links: 11338 | positive: 1387 | auc: 0.9985 | ap: 0.9807 | top1 model: 97.91% (1358/1387) | top1 min |res_A|: 56.09% (778/1387) | top1 nearest in x: 66.47% (922/1387) | row-end notes with best p < 0.5: 90.0% of 40 | precision/recall @0.5: 96.3% / 98.9%
+
+VAL strength 1.0: links: 7781 | positive: 1160 | auc: 0.9984 | ap: 0.9754 | top1 model: 98.28% (1140/1160) | top1 min |res_A|: 63.71% (739/1160) | top1 nearest in x: 66.03% (766/1160) | row-end notes with best p < 0.5: 83.6% of 55 | precision/recall @0.5: 97.1% / 97.6%
+
+VAL wide-gap draws: links: 11005 | positive: 1617 | auc: 0.9988 | ap: 0.9818 | top1 model: 98.02% (1585/1617) | top1 min |res_A|: 65.18% (1054/1617) | top1 nearest in x: 66.85% (1081/1617) | row-end notes with best p < 0.5: 84.8% of 46 | precision/recall @0.5: 96.8% / 98.0%
+
+permutation importance (drop in average precision on 20,000 VAL links, top 10): blockers 0.439, abs_dy_pitch 0.145, dx_rank 0.132, dy_pitch 0.104, gap_g 0.070, dx_hd 0.059, dy_hd 0.049, res_B_hd 0.037, slope_B 0.025, hB_over_hA 0.012
