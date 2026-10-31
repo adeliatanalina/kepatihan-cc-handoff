@@ -45,7 +45,7 @@ from vlm_eval import parse
 from test_assemble_hw import baseline_rules
 from stats_hw import compare, cluster_compare
 
-FROZEN_COMMIT = '8f0055ed28aa64b8b84b498e6511e8d44a8cd40a'  # S1 = pipeline/ as of this commit (NOTES_row_assembly.md)
+FROZEN_COMMIT = '76230cbab2778794c285d834860b59ffa8b18706'  # S1 = pipeline/ as of this commit, switches off (NOTES_row_assembly.md, amendment A3). Was 8f0055e before the S2 code (all switches off, S2 not adopted) was added; equivalence: snapshot 0 changes + dry run reproduces S1
 
 
 def check_frozen():
