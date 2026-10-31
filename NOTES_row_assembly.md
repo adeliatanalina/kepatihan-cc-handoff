@@ -124,6 +124,11 @@ Writers may send `.HEIC`, `.heic`, `.jpeg`, `.JPG` (and `.jpg`, any case). The i
 5. **What every system gets.** All systems, ChatGPT included, receive `photos_jpg/<ID>.jpg`, never an original. `detect` reads that folder.
 Checked on synthetic images only (`new_writers_eval.py selftest`, 20 of 20): orientation applied, no resize, quality 95 tables, byte-identical originals, refusals leave nothing behind.
 
+### Intake record (31 Oct 2026)
+All 18 photos are ingested with procedure A2: 17 on 2026-10-31 16:13:52 UTC and W11P3 as a completing call on 16:17:10 UTC (`data/new_writers/ingest_manifest.csv`, code commit `82afbbc`; 11 HEIF and 7 JPEG, all EXIF orientation 1; 6 writers x 3 sheets). The originals and the converted JPGs are not in git (`data/new_writers/originals/` and `photos_jpg/` are git-ignored); their SHA-256 values are in the manifest.
+- **Provenance of W11P3:** the first intake had 17 photos; W11P3 was missing and a file `W111P3.heic` lay beside them (refused by name, never ingested). Della then supplied the file as `W11P3.heic` (1,033,149 bytes, SHA-256 `d61d357986388dad92ec40817dd17f0f6d43a97a27403e3f97847b3b837e4586`) and `W111P3.heic` no longer exists, so its identity with the renamed file cannot be checked by hash.
+- **Low resolution:** four sheets have a shorter side under 1200 px: W10P3 (796x1040), W12P1 (727x1079), W12P2 (730x957), W12P3 (755x987); the originals are only 27 to 81 KB, so they were most likely sent as compressed WhatsApp photos. They are kept as pre-registered: no photo is excluded after results exist.
+
 ### Timing record of the assignment
 - Assignment committed as `cc52a888264d630eab4575c89abc092adec366b8` at 2026-10-30 23:21:48 +0700 (local clock; the repository has no remote, so the time is not independently attested). The kit files were created at 22:42 to 22:44 the same evening (`assignment_new_writers.csv` 22:42:38, the six guides 22:43:41 to 22:43:42).
 - **Time the guides were sent to the writers: to be filled in by Della** (not verifiable from the repository). The pre-registration claims the assignment was committed before any sheet went out.

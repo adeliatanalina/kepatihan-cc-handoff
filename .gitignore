@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 cache/pairs/
+incoming/
+data/new_writers/originals/
+data/new_writers/photos_jpg/
