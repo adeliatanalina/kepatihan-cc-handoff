@@ -1,0 +1,58 @@
+S1 W1P1 done (1/39)
+S1 W1P2 done (2/39)
+S1 W1P3 done (3/39)
+S1 W2P1 done (4/39)
+S1 W2P2 done (5/39)
+S1 W2P3 done (6/39)
+S1 W3P1 done (7/39)
+S1 W3P2 done (8/39)
+S1 W3P3 done (9/39)
+S1 W4P1 done (10/39)
+S1 W4P2 done (11/39)
+S1 W4P3 done (12/39)
+S1 W5P1 done (13/39)
+S1 W5P2 done (14/39)
+S1 W5P3 done (15/39)
+S1 W6P1 done (16/39)
+S1 W6P2 done (17/39)
+S1 W6P3 done (18/39)
+S1 W7P1 done (19/39)
+S1 W7P2 done (20/39)
+S1 W7P3 done (21/39)
+S1 W8P1 done (22/39)
+S1 W8P2 done (23/39)
+S1 W8P3 done (24/39)
+S1 W9P1 done (25/39)
+S1 W9P2 done (26/39)
+S1 W9P3 done (27/39)
+S1 W10P1 done (28/39)
+S1 W10P2 done (29/39)
+S1 W10P3 done (30/39)
+S1 W11P1 done (31/39)
+S1 W11P2 done (32/39)
+S1 W11P3 done (33/39)
+S1 W12P1 done (34/39)
+S1 W12P2 done (35/39)
+S1 W12P3 done (36/39)
+S1 W13P1 done (37/39)
+S1 W13P2 done (38/39)
+S1 W13P3 done (39/39)
+GATE W8-W13 vs stored run (dbaee39): 18/18 photos identical (numbers, text, detections)
+INFO  W1-W7 vs photos_R7 dets and final_eval A_single SER: 21/21 identical
+================ S1 on all 39 photos, SER % ================
+   pooled (39)            n=39  SER mean  21.19  median  11.25 | octave wrong   4.3% | exact gatra  62.9% | F1 gong/kenong/kempul 0.79/0.88/0.85
+   fold A test: W8-W13    n=18  SER mean  24.65  median  11.44 | octave wrong   6.0% | exact gatra  68.6% | F1 gong/kenong/kempul 0.78/0.83/0.87
+   fold B test: W1-W7     n=21  SER mean  18.22  median  10.71 | octave wrong   2.9% | exact gatra  58.0% | F1 gong/kenong/kempul 0.80/0.91/0.84
+   W1                     n= 3  SER mean  41.51  median  43.08 | octave wrong   4.7% | exact gatra  36.7% | F1 gong/kenong/kempul 0.59/0.76/0.80
+   W2                     n= 3  SER mean  19.33  median  22.50 | octave wrong   2.8% | exact gatra  63.5% | F1 gong/kenong/kempul 0.87/0.93/0.90
+   W3                     n= 3  SER mean  31.00  median  31.58 | octave wrong  10.0% | exact gatra  34.7% | F1 gong/kenong/kempul 0.57/0.80/0.74
+   W4                     n= 3  SER mean   9.26  median   3.75 | octave wrong   0.7% | exact gatra  74.4% | F1 gong/kenong/kempul 0.95/0.96/0.93
+   W5                     n= 3  SER mean   0.00  median   0.00 | octave wrong   0.0% | exact gatra  58.9% | F1 gong/kenong/kempul 1.00/0.96/0.76
+   W6                     n= 3  SER mean  18.29  median  17.39 | octave wrong   2.0% | exact gatra  76.1% | F1 gong/kenong/kempul 0.82/0.97/0.93
+   W7                     n= 3  SER mean   8.13  median   7.25 | octave wrong   0.0% | exact gatra  62.1% | F1 gong/kenong/kempul 0.77/0.96/0.91
+   W8                     n= 3  SER mean  11.74  median  10.08 | octave wrong   1.5% | exact gatra  80.4% | F1 gong/kenong/kempul 0.93/0.94/0.91
+   W9                     n= 3  SER mean  11.43  median  11.63 | octave wrong   2.4% | exact gatra  78.1% | F1 gong/kenong/kempul 0.78/0.89/0.92
+   W10                    n= 3  SER mean  69.92  median  70.31 | octave wrong  17.1% | exact gatra  37.8% | F1 gong/kenong/kempul 0.46/0.74/0.80
+   W11                    n= 3  SER mean  45.11  median  46.40 | octave wrong  14.0% | exact gatra  35.6% | F1 gong/kenong/kempul 0.54/0.56/0.81
+   W12                    n= 3  SER mean   3.89  median   3.85 | octave wrong   0.7% | exact gatra  90.6% | F1 gong/kenong/kempul 0.92/0.96/1.00
+   W13                    n= 3  SER mean   5.80  median   1.56 | octave wrong   0.4% | exact gatra  89.0% | F1 gong/kenong/kempul 0.82/0.93/0.60
