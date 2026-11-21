@@ -1,4 +1,7 @@
-"""Pseudo-labelled real tiles for S3 (PREREG_cv.md, AMENDMENT_CV-A1.md section 6, AMENDMENT_CV-A2.md).
+"""Pseudo-labelled real tiles for S3 (PREREG_cv.md, AMENDMENT_CV-A1.md section 6, AMENDMENT_CV-A2.md, AMENDMENT_CV-A3.md).
+CV-A3 adds two rules to the run of CV-A2: (a) inside kept bands an unpaired detection that does not overlap a labelled box is masked
+(painted with the median gray), duplicates that overlap a labelled box are left as they are; (b) a photo whose source PDF has kenong
+glyphs above no digit (class-mapped glyphs the reference sequence cannot represent) gets no pseudo-label copies.
 
 Fold A trains S3-A on W1-W7 (21 photos, 12 copies per photo); fold B trains S3-B on W8-W13 (18 photos, 18 copies per photo).
 For the photos of the training fold only:
@@ -29,6 +32,7 @@ from assemble import assemble, MARK_CLASSES
 from eval_sequence import align, reference
 from generate_dataset import write_tiles
 from classes import CID
+from extract import extract_pdf as S2_extract
 import predict_page as pp
 from reader_r7 import R7Reader, set_deterministic, _load, MD5, OLD_W, THREADS
 import synth_s2 as S2
@@ -38,7 +42,8 @@ from cv_s1_all39 import photos as all_photos, ref_of
 
 DATA_ROOT = os.path.expanduser('~/Downloads/kepatihan_s3_data')
 CACHE = f'{ROOT}/cache/detections/cv_S2'
-PREVIEW_DIR = f'{HERE}/preview_pseudo'
+PREVIEW_DIR = f'{HERE}/preview_pseudo_cva3'
+OUT_TAG = 'cva3'                     # output folders fold{A,B}_cva3 (the CV-A2 folders fold{A,B} are left untouched)
 S2_PT = os.path.expanduser('~/Downloads/kepatihan_s2_weights/best.pt'); S2_MD5 = 'a909fc4c8226aa906633b39c1400089c'  # cv/S2_WEIGHTS.md
 COPIES = {'A': 12, 'B': 18}          # AMENDMENT_CV-A1.md, section 6: fixed, not re-tuned
 S2_TRAIN_TILES = 9662                # AMENDMENT_CV-A1.md, section 7 (equal in the Kaggle run, cv/S2_WEIGHTS.md)
@@ -46,6 +51,9 @@ PAD = 0.1                            # band padding, in median note-box heights 
 TILE = 640
 REASONS = ('deletion', 'mark', 'ambiguous', 'mark_owner', 'no_pair')  # exclusive reason = first that applies, in this order
 DIGITS17 = [str(i) for i in range(1, 8)]
+OVERLAP_IOU = 0.3                    # CV-A3: an unpaired detection overlaps a labelled box if its centre is inside it or IoU >= this
+LONE_X_FRAC, LONE_V_GAP = 0.3, 2.0   # CV-A3: a kenong glyph is attached to a digit if it overlaps it horizontally by > 0.3 digit widths and is within 2 digit heights vertically
+EXPECT_EXCLUDED = {'W1P2', 'W3P2', 'W5P1', 'W5P2', 'W8P2', 'W10P3'}  # the photos CV-A3 names; the selftest checks the rule gives exactly these
 
 
 def train_fold(r): return 'A' if r['writer'] <= 7 else 'B'
@@ -56,6 +64,25 @@ def class_name(note, octave):
     """Inverse of assemble.split_note: ('.', '') -> pin, (p, mid) -> p, (p, low / high) -> p_low / p_high."""
     if note == '.': return 'pin'
     return note if octave == 'mid' else f'{note}_{octave}'
+
+
+# ------------------------------------------------------------------ CV-A3 rule: glyphs the reference sequence cannot represent
+def lone_kenong(symbols):
+    """Number of kenong glyphs in the PDF text layer that sit above no digit: no note glyph overlapping it horizontally by more than
+    LONE_X_FRAC of the digit width and lying within LONE_V_GAP digit heights vertically. The reference stores marks as a set of classes per
+    note, so such a glyph (a second kenong beside each note on the Sampak sheets) is labelled in the printed data but cannot be in it."""
+    notes = [s for s in symbols if s['cls'] not in MARK_CLASSES]; n = 0
+    for k in (s for s in symbols if s['cls'] == 'kenong'):
+        kx0, ky0, kx1, ky1 = k['box']
+        n += not any(min(d['box'][2], kx1) - max(d['box'][0], kx0) > LONE_X_FRAC * (d['box'][2] - d['box'][0])
+                     and max(0.0, d['box'][1] - ky1, ky0 - d['box'][3]) <= LONE_V_GAP * (d['box'][3] - d['box'][1]) for d in notes)
+    return n
+
+
+_LONE = {}
+def photo_lone_kenong(file):
+    if file not in _LONE: _LONE[file] = lone_kenong(S2_extract(os.path.join(S2.PDFS, file))[0][0]['symbols'])
+    return _LONE[file]
 
 
 # ------------------------------------------------------------------ 1. detect
@@ -163,19 +190,47 @@ def analyse(dets, ref):
     for lab in labels:
         x0, y0, x1, y1 = bands[lab['row']]; b = lab['box']
         assert x0 <= b[0] and y0 <= b[1] and b[2] <= x1 and b[3] <= y1, 'a label box lies outside its band'
-    ins = [{'cls': d['cls'], 'box': d['box']} for k, d in enumerate(dets) if k not in labelled
-           and any(b[0] <= (d['box'][0] + d['box'][2]) / 2 <= b[2] and b[1] <= (d['box'][1] + d['box'][3]) / 2 <= b[3] for b in bands.values())]
-    return {'n_rows': len(rows), 'kept': kept, 'flags': flags, 'labels': labels, 'bands': bands, 'insertions': ins, 'hmed': hmed}
+    unpaired = [{'cls': d['cls'], 'box': d['box']} for k, d in enumerate(dets) if k not in labelled
+                and any(b[0] <= (d['box'][0] + d['box'][2]) / 2 <= b[2] and b[1] <= (d['box'][1] + d['box'][3]) / 2 <= b[3] for b in bands.values())]
+    lab_boxes = [l['box'] for l in labels]
+    masked = [u for u in unpaired if not overlaps_labelled(u['box'], lab_boxes)]   # CV-A3: neither positive nor negative
+    dup = [u for u in unpaired if overlaps_labelled(u['box'], lab_boxes)]            # CV-A3: duplicates of a labelled box stay as they are
+    return {'n_rows': len(rows), 'kept': kept, 'flags': flags, 'labels': labels, 'bands': bands, 'insertions': dup, 'masked': masked, 'hmed': hmed}
+
+
+def overlaps_labelled(box, lab_boxes):
+    """CV-A3: the box centre is inside a labelled box, or IoU with a labelled box >= OVERLAP_IOU."""
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    for L in lab_boxes:
+        if L[0] <= cx <= L[2] and L[1] <= cy <= L[3]: return True
+        iw, ih = min(box[2], L[2]) - max(box[0], L[0]), min(box[3], L[3]) - max(box[1], L[1])
+        if iw > 0 and ih > 0:
+            inter = iw * ih; union = (box[2] - box[0]) * (box[3] - box[1]) + (L[2] - L[0]) * (L[3] - L[1]) - inter
+            if inter / union >= OVERLAP_IOU: return True
+    return False
 
 
 # ------------------------------------------------------------------ 5-6. mask, copies
-def masked_gray(img_bgr, bands):
+def masked_gray(img_bgr, bands, holes=(), keep=()):
+    """Median gray outside the bands. CV-A3: `holes` (unpaired detections that overlap no labelled box, already padded) are painted with the
+    median gray inside the bands, then the `keep` boxes (the labelled boxes) are restored, so a hole never cuts into a label."""
     g = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY); med = int(np.median(g))  # median colour of the oriented, deskewed photo
     out = np.full_like(g, med); H, W = g.shape
+    rect = lambda x0, y0, x1, y1: (max(0, int(math.floor(x0))), max(0, int(math.floor(y0))), min(W, int(math.ceil(x1))), min(H, int(math.ceil(y1))))
     for x0, y0, x1, y1 in bands:
-        a, b, c, d = max(0, int(math.floor(x0))), max(0, int(math.floor(y0))), min(W, int(math.ceil(x1))), min(H, int(math.ceil(y1)))
-        out[b:d, a:c] = g[b:d, a:c]
+        a, b, c, d = rect(x0, y0, x1, y1); out[b:d, a:c] = g[b:d, a:c]
+    for x0, y0, x1, y1 in holes:
+        a, b, c, d = rect(x0, y0, x1, y1); out[b:d, a:c] = med
+    for x0, y0, x1, y1 in keep:
+        a, b, c, d = rect(x0, y0, x1, y1); out[b:d, a:c] = g[b:d, a:c]
     return out, med
+
+
+def page_mask(img_bgr, ana):
+    """Masked gray image of a photo from its analysis: bands of the kept rows, holes for the masked unpaired detections, labels restored."""
+    pad = PAD * ana['hmed']
+    holes = [(m['box'][0] - pad, m['box'][1] - pad, m['box'][2] + pad, m['box'][3] + pad) for m in ana['masked']]
+    return masked_gray(img_bgr, ana['bands'].values(), holes, [l['box'] for l in ana['labels']])
 
 
 def digit_scale(dets):
@@ -210,16 +265,17 @@ def dashed(img, b, col, dash=6):
 def draw_preview(gray, ana, out_path, title):
     H, W = gray.shape; sc = min(1.0, 1600 / max(H, W)); img = cv2.cvtColor(cv2.resize(gray, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA), cv2.COLOR_GRAY2BGR)
     sb = lambda b: tuple(v * sc for v in b)
-    GREEN, ORANGE, RED, BLUE = (0, 150, 0), (0, 140, 255), (0, 0, 220), (200, 120, 0)
+    GREEN, ORANGE, RED, PURPLE, BLUE = (0, 150, 0), (0, 140, 255), (0, 0, 220), (180, 0, 180), (200, 120, 0)
     for b in ana['bands'].values():
         x0, y0, x1, y1 = [int(round(v)) for v in sb(b)]; cv2.rectangle(img, (x0, y0), (x1, y1), BLUE, 1)
     for lab in ana['labels']:
         x0, y0, x1, y1 = [int(round(v)) for v in sb(lab['box'])]; cv2.rectangle(img, (x0, y0), (x1, y1), ORANGE if lab['relabelled'] else GREEN, 1)
-    for i in ana['insertions']: dashed(img, sb(i['box']), RED)
+    for i in ana['insertions']: dashed(img, sb(i['box']), RED)       # unpaired duplicate of a labelled box, left as it is
+    for i in ana['masked']: dashed(img, sb(i['box']), PURPLE)         # unpaired, masked (painted median gray): neither positive nor negative
     bar = np.full((34, img.shape[1], 3), 255, np.uint8); x = 6
     cv2.putText(bar, title, (x, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 0), 1, cv2.LINE_AA); x += 14 + 10 * len(title)
-    for col, txt in ((GREEN, 'label'), (ORANGE, 'relabelled (substitution)'), (RED, 'insertion, unlabelled (dashed)'), (BLUE, 'band')):
-        cv2.rectangle(bar, (x, 9), (x + 14, 23), col, 1 if col != RED else 1); cv2.putText(bar, txt, (x + 20, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA); x += 34 + 9 * len(txt)
+    for col, txt in ((GREEN, 'label'), (ORANGE, 'relabelled'), (RED, 'unpaired duplicate, kept (dashed)'), (PURPLE, 'unpaired, masked (dashed)'), (BLUE, 'band')):
+        cv2.rectangle(bar, (x, 9), (x + 14, 23), col, 1); cv2.putText(bar, txt, (x + 20, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA); x += 34 + 9 * len(txt)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     cv2.imwrite(out_path, np.vstack([bar, img]), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
@@ -227,71 +283,84 @@ def draw_preview(gray, ana, out_path, title):
 # ------------------------------------------------------------------ the run
 def cmd_run(a):
     check_frozen()
-    fold = a.fold; out = f'{a.out_root}/fold{fold}'
+    fold = a.fold; out = f'{a.out_root}/fold{fold}_{OUT_TAG}'; prev = f'{a.out_root}/fold{fold}'   # prev = the CV-A2 run, only read for the comparison
     if os.path.exists(out): sys.exit(f'{out} exists: the run is made once; not overwriting.')
     rows = sorted([r for r in all_photos() if train_fold(r) == fold], key=natural)
     assert len(rows) == (21 if fold == 'A' else 18), len(rows)
     if os.path.isdir(PREVIEW_DIR) and any(f.startswith(f'fold{fold}_') for f in os.listdir(PREVIEW_DIR)): sys.exit('preview files of this fold exist: not overwriting.')
-    detect(rows)
+    detect(rows)   # a no-op when every photo is cached: the detector is not run again (the photos are only read below, to crop and mask them)
     for k, v in RULES['S1'].items(): setattr(A, k, v)
     ana, stat = {}, []
     for r in rows:
         meta = json.load(open(f'{CACHE}/{r["ID"]}.json'))
         assert meta['threads'] == THREADS and meta['weights_md5']['new'] == S2_MD5, f'{r["ID"]}: cache not written by S2 with {THREADS} threads'
-        dets = dets_of(f'{CACHE}/{r["ID"]}.json')
-        ana[r['ID']] = analyse(dets, ref_of(r['file'], r['k']))
-    # rows kept / dropped, per photo (no score of any kind)
-    for r in rows:
-        x = ana[r['ID']]; s = {'ID': r['ID'], 'writer': r['writer'], 'rows_total': x['n_rows'], 'rows_kept': len(x['kept']),
-                               **{f'drop_{k}': 0 for k in REASONS}, 'ambiguous_any': 0, 'ambiguous_only': 0}
+        ana[r['ID']] = analyse(dets_of(f'{CACHE}/{r["ID"]}.json'), ref_of(r['file'], r['k']))
+    lone = {r['ID']: photo_lone_kenong(r['file']) for r in rows}; excluded = sorted(i for i, n in lone.items() if n > 0)
+    assert set(excluded) == EXPECT_EXCLUDED & {r['ID'] for r in rows}, f'CV-A3 rule B excludes {excluded}, expected {sorted(EXPECT_EXCLUDED & {r["ID"] for r in rows})}'
+    for r in rows:   # rows kept / dropped and unpaired detections, per photo (no score of any kind)
+        x = ana[r['ID']]; ex = r['ID'] in excluded
+        s = {'ID': r['ID'], 'writer': r['writer'], 'excluded_B': int(ex), 'lone_kenong': lone[r['ID']], 'rows_total': x['n_rows'], 'rows_kept': len(x['kept']),
+             'rows_lost_B': len(x['kept']) if ex else 0, 'rows_kept_after': 0 if ex else len(x['kept']), **{f'drop_{k}': 0 for k in REASONS}, 'ambiguous_any': 0, 'ambiguous_only': 0,
+             'labelled': len(x['labels']), 'unpaired': len(x['masked']) + len(x['insertions']), 'masked': len(x['masked']), 'duplicates_kept': len(x['insertions'])}
         for ri, f in enumerate(x['flags']):
             if ri in x['kept']: continue
             s['drop_' + next(k for k in REASONS if f[k])] += 1
             s['ambiguous_any'] += f['ambiguous']; s['ambiguous_only'] += f['ambiguous'] and sum(f.values()) == 1
         stat.append(s)
-    # copies and tiles
+    if os.path.exists(f'{prev}/pseudo_stats.csv'):   # CV-A3 does not change which rows are kept: compare with the CV-A2 run
+        import pandas as pd
+        old = pd.read_csv(f'{prev}/pseudo_stats.csv').set_index('ID')
+        assert all(old.at[s['ID'], 'rows_kept'] == s['rows_kept'] and old.at[s['ID'], 'rows_total'] == s['rows_total'] for s in stat), 'kept rows differ from the CV-A2 run'
+        print(f'check: rows kept / total of every photo equal the CV-A2 run ({prev})')
     os.makedirs(f'{out}/images'); os.makedirs(f'{out}/labels'); os.makedirs(f'{out}/pseudo_labels')
-    rng = S2.streams()['real']; tiles = {}
+    rng = S2.streams()['real']
     for r, s in zip(rows, stat):
         x = ana[r['ID']]; s['copies'] = 0; s['tiles'] = 0
-        json.dump({'ID': r['ID'], 'kept_rows': x['kept'], 'flags': x['flags'], 'bands': {str(k): v for k, v in x['bands'].items()}, 'labels': x['labels'], 'insertions': x['insertions']},
-                  open(f'{out}/pseudo_labels/{r["ID"]}.json', 'w'))
-        if not x['kept']: continue                       # no kept row, no label: no copies (CV-A2)
+        json.dump({'ID': r['ID'], 'excluded_B': bool(s['excluded_B']), 'lone_kenong': s['lone_kenong'], 'kept_rows': x['kept'], 'flags': x['flags'], 'bands': {str(k): v for k, v in x['bands'].items()},
+                   'labels': x['labels'], 'insertions_kept': x['insertions'], 'masked': x['masked']}, open(f'{out}/pseudo_labels/{r["ID"]}.json', 'w'))
+        if s['excluded_B'] or not x['kept']: continue    # CV-A3 rule B / CV-A2: no copies
         dets = dets_of(f'{CACHE}/{r["ID"]}.json'); meta = json.load(open(f'{CACHE}/{r["ID"]}.json'))
-        gray, med = masked_gray(oriented_image(r['photo'], meta), x['bands'].values()); sc = digit_scale(dets)
+        gray, med = page_mask(oriented_image(r['photo'], meta), x); sc = digit_scale(dets)
         if sc is None: continue
         gray = cv2.resize(gray, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
         boxes = [tuple(v * sc for v in lab['box']) for lab in x['labels']]; classes = [lab['cls'] for lab in x['labels']]
         for c in range(COPIES[fold]):
             img, nb = make_copy(gray, boxes, med, rng)
             s['tiles'] += write_tiles(img, nb, classes, f'{out}/images', f'{out}/labels', f'real_{r["ID"]}_c{c:02d}', TILE, rng); s['copies'] += 1
-    # preview: 4 photos of the fold, drawn from the 'preview' stream among photos with a kept row, before any result is looked at
+    # preview: the SAME photos as the CV-A2 previews (same stream, same candidates: photos with a kept row, before rule B); a dropped one gets no preview and no replacement
     cands = [r['ID'] for r in rows if ana[r['ID']]['kept']]; pre = S2.streams()['preview']
     chosen = sorted(cands[i] for i in pre.choice(len(cands), size=min(4, len(cands)), replace=False))
-    byid = {r['ID']: r for r in rows}
-    for i in chosen:
-        meta = json.load(open(f'{CACHE}/{i}.json')); gray, _ = masked_gray(oriented_image(byid[i]['photo'], meta), ana[i]['bands'].values())
-        draw_preview(gray, ana[i], f'{PREVIEW_DIR}/fold{fold}_{i}.jpg', f'fold {fold}: {i}')
+    if os.path.exists(f'{prev}/summary.json'): assert chosen == json.load(open(f'{prev}/summary.json'))['preview'], 'the preview photos differ from the CV-A2 previews'
+    byid = {r['ID']: r for r in rows}; drawn = [i for i in chosen if i not in excluded]
+    for i in drawn:
+        meta = json.load(open(f'{CACHE}/{i}.json')); gray, _ = page_mask(oriented_image(byid[i]['photo'], meta), ana[i])
+        draw_preview(gray, ana[i], f'{PREVIEW_DIR}/fold{fold}_{i}.jpg', f'fold {fold}: {i} (CV-A3)')
     import pandas as pd
     df = pd.DataFrame(stat); df.to_csv(f'{out}/pseudo_stats.csv', index=False)
     n_tiles = len(os.listdir(f'{out}/images')); share = n_tiles / (n_tiles + S2_TRAIN_TILES)
-    summ = {'fold': fold, 'photos': len(rows), 'copies_per_photo': COPIES[fold], 'tiles': n_tiles, 'real_share': share, 's2_train_tiles': S2_TRAIN_TILES,
-            'rows_total': int(df.rows_total.sum()), 'rows_kept': int(df.rows_kept.sum()), 'preview': chosen}
+    summ = {'fold': fold, 'photos': len(rows), 'excluded_B': excluded, 'copies_per_photo': COPIES[fold], 'tiles': n_tiles, 'real_share': share, 's2_train_tiles': S2_TRAIN_TILES,
+            'rows_total': int(df.rows_total.sum()), 'rows_kept': int(df.rows_kept.sum()), 'rows_lost_B': int(df.rows_lost_B.sum()), 'rows_kept_after': int(df.rows_kept_after.sum()),
+            'preview_chosen': chosen, 'preview_drawn': drawn}
     json.dump(summ, open(f'{out}/summary.json', 'w'), indent=1)
-    report(fold, df, n_tiles, share, chosen, out)
+    report(fold, df, n_tiles, share, chosen, drawn, out)
 
 
-def report(fold, df, n_tiles, share, chosen, out):
-    cols = ['rows_total', 'rows_kept'] + [f'drop_{k}' for k in REASONS] + ['ambiguous_any', 'ambiguous_only']
-    g = df.groupby('writer')[cols].sum(); g.insert(0, 'photos', df.groupby('writer').size())
-    print(f'\n================ FOLD {fold} (S3-{fold} trains on {"W1-W7" if fold == "A" else "W8-W13"}): rows kept / total, drops by reason ================')
-    print('  exclusive reason of a dropped row = first that applies: deletion, mark (a reference mark not detected), ambiguous, mark_owner, no_pair')
-    print('  ambiguous_any = rows flagged by the ambiguity rule; ambiguous_only = rows dropped only by it (the rule\'s marginal effect)')
-    print(g.rename(columns={'rows_total': 'total', 'rows_kept': 'kept', 'drop_deletion': 'del', 'drop_mark': 'mark', 'drop_ambiguous': 'ambig', 'drop_mark_owner': 'm_owner', 'drop_no_pair': 'no_pair', 'ambiguous_any': 'amb_any', 'ambiguous_only': 'amb_only'}).to_string())
-    t = df[cols].sum()
-    print(f'  fold {fold}: kept {int(t.rows_kept)} / {int(t.rows_total)} rows ({100 * t.rows_kept / max(1, t.rows_total):.1f}%); photos with no kept row: {int((df.rows_kept == 0).sum())} of {len(df)}')
-    print(f'  fold {fold}: {n_tiles} real tiles ({COPIES[fold]} copies per photo); real share = {n_tiles} / ({n_tiles} + {S2_TRAIN_TILES}) = {100 * share:.1f}%')
-    print(f'  preview photos: {chosen}; output: {out}')
+def report(fold, df, n_tiles, share, chosen, drawn, out):
+    w = df.groupby('writer')
+    g1 = w[['rows_total', 'rows_kept', 'rows_lost_B', 'rows_kept_after']].sum(); g1.insert(0, 'photos', w.size()); g1.insert(1, 'dropped_B', w.excluded_B.sum())
+    print(f'\n================ FOLD {fold} (S3-{fold} trains on {"W1-W7" if fold == "A" else "W8-W13"}), CV-A3 ================')
+    print('  rows kept per writer: before = CV-A2 rule set (unchanged by the masking rule), lost_B = kept rows of photos dropped by rule B, after = rows that give data')
+    print(g1.rename(columns={'rows_total': 'rows', 'rows_kept': 'kept_before', 'rows_lost_B': 'lost_B', 'rows_kept_after': 'kept_after', 'dropped_B': 'photos_dropped_B'}).to_string())
+    t = df[['rows_total', 'rows_kept', 'rows_lost_B', 'rows_kept_after']].sum()
+    print(f'  fold {fold}: kept before {int(t.rows_kept)} / {int(t.rows_total)} rows, lost to rule B {int(t.rows_lost_B)}, kept after {int(t.rows_kept_after)}; photos dropped by rule B: {sorted(df[df.excluded_B == 1].ID)}')
+    c = df[(df.excluded_B == 0) & (df.rows_kept > 0)]; w2 = c.groupby('writer')[['labelled', 'unpaired', 'masked', 'duplicates_kept']].sum()
+    w2['masked_%_of_unpaired'] = (100 * w2.masked / w2.unpaired.clip(lower=1)).round(1); w2['masked_%_of_detections_in_bands'] = (100 * w2.masked / (w2.labelled + w2.unpaired)).round(1)
+    print('  unpaired detections inside the kept bands, photos that give data (labelled = labelled boxes; detections in bands = labelled + unpaired):')
+    print(w2.to_string())
+    s = c[['labelled', 'unpaired', 'masked', 'duplicates_kept']].sum()
+    print(f'  fold {fold}: unpaired {int(s.unpaired)}, masked {int(s.masked)} ({100 * s.masked / max(1, s.unpaired):.1f}% of unpaired, {100 * s.masked / (s.labelled + s.unpaired):.1f}% of detections in bands), duplicates kept {int(s.duplicates_kept)}')
+    print(f'  fold {fold}: {n_tiles} real tiles ({COPIES[fold]} copies per photo, {int((df.copies > 0).sum())} photos); real share = {n_tiles} / ({n_tiles} + {S2_TRAIN_TILES}) = {100 * share:.1f}%')
+    print(f'  preview photos (same as CV-A2): {chosen}; drawn: {drawn}; dropped by rule B, no preview and no replacement: {[i for i in chosen if i not in drawn]}; output: {out}')
 
 
 # ------------------------------------------------------------------ selftest
@@ -331,15 +400,16 @@ def selftest():
     def run(pred_spec, ref_=ref):
         return analyse(mk_dets(pred_spec), ref_)
     x = run(BASE)
-    check('perfect page: all 3 rows kept, one label per note and per mark, no relabel, no insertion',
-          x['kept'] == [0, 1, 2] and len(x['labels']) == 24 + 4 and not any(l['relabelled'] for l in x['labels']) and not x['insertions'])
+    check('perfect page: all 3 rows kept, one label per note and per mark, no relabel, no unpaired detection',
+          x['kept'] == [0, 1, 2] and len(x['labels']) == 24 + 4 and not any(l['relabelled'] for l in x['labels']) and not x['insertions'] and not x['masked'])
     check('labels carry the PDF classes (digits, kenong, kethuk, garis, kempul)', {l['cls'] for l in x['labels']} == {'1', '2', '3', '5', '6', 'kenong', 'kethuk', 'garis', 'kempul'})
     sub = edit(BASE, 0, lambda r: r[:1] + [('7', [])] + r[2:])   # 2 detected as 7: a substitution, no insertion next to it
     x = run(sub)
     check('a substitution is kept and relabelled with the PDF class', 0 in x['kept'] and any(l['relabelled'] and l['cls'] == '2' for l in x['labels']) and sum(l['relabelled'] for l in x['labels']) == 1)
     ins = edit(BASE, 0, lambda r: r + [('7', [])])               # an extra detection at the row end, next to a match
     x = run(ins)
-    check('an insertion stays unlabelled (row kept, 7 is a negative inside the band)', 0 in x['kept'] and len(x['labels']) == 28 and any(i['cls'] == '7' for i in x['insertions']))
+    check('CV-A3: an unpaired detection that overlaps no labelled box is masked (row kept, the 7 is listed in masked, not a negative, not a label)',
+          0 in x['kept'] and len(x['labels']) == 28 and [i['cls'] for i in x['masked']] == ['7'] and not x['insertions'])
     x = run(edit(BASE, 1, lambda r: r[:3] + r[4:]))
     check('a deleted note inside a row drops that row only', x['kept'] == [0, 2] and x['flags'][1]['deletion'])
     x = run(edit(BASE, 1, lambda r: r[1:]))
@@ -353,7 +423,7 @@ def selftest():
     x = run(edit(BASE, 0, lambda r: [(c, ['kempul'] if m == ['kenong'] else m) for c, m in r]))
     check('a wrong mark class counts as a missing mark: row dropped', x['kept'] == [1, 2] and x['flags'][0]['mark'])
     x = run(edit(BASE, 0, lambda r: [(c, m + ['kempul'] if c == '5' else m) for c, m in r]))
-    check('an extra mark detection (not in the reference) is an unlabelled insertion, row kept', 0 in x['kept'] and any(i['cls'] == 'kempul' for i in x['insertions']) and len(x['labels']) == 28)
+    check('CV-A3: an extra mark detection (not in the reference) overlapping no label is masked, row kept', 0 in x['kept'] and any(i['cls'] == 'kempul' for i in x['masked']) and len(x['labels']) == 28)
     d = mk_dets(BASE); d.append({'cls': 'kenong', 'box': (199.0, 124.0, 205.0, 133.0), 'conf': 0.8})  # a second kenong on note 3 of row 1 (x0 = 196), competing for it
     x = analyse(d, ref)
     check('two same-class marks on one note: the owner is ambiguous, row dropped', x['kept'] == [1, 2] and x['flags'][0]['mark_owner'])
@@ -369,6 +439,31 @@ def selftest():
     check('ambiguity across a row boundary: substitution ends row 1, insertion starts row 2 -> both rows dropped', x['kept'] == [] and x['flags'][0]['ambiguous'] and x['flags'][1]['ambiguous'])
     x = analyse(mk_dets(sp('1235615 53'.replace(' ', ''))), [{'note': c, 'octave': 'mid', 'marks': []} for c in '12356153'])
     check('not ambiguous: an insertion next to an exact match only (ref ...5 3, pred ...5 5 3) keeps the row', x['kept'] == [0] and not x['flags'][0]['ambiguous'])
+    # CV-A3: duplicates that overlap a labelled box are left as they are; unpaired detections that do not are masked
+    def dup(shift):   # a second detection of note '2' (row 0, x0 = 148), shifted by `shift` px to the right
+        d = mk_dets(BASE); d.append({'cls': '2', 'box': (148.0 + shift, 100.0, 162.0 + shift, 120.0), 'conf': 0.8}); return analyse(d, ref)
+    x = dup(3)
+    check('CV-A3: a duplicate of a labelled note (centre inside it, IoU 0.65) is left as it is, not masked', 0 in x['kept'] and len(x['insertions']) == 1 and not x['masked'])
+    x = dup(6)
+    check('CV-A3: a partly overlapping duplicate (centre outside the labelled box, IoU 0.4 >= 0.3) is left as it is', 0 in x['kept'] and len(x['insertions']) == 1 and not x['masked'])
+    x = dup(10)
+    check('CV-A3: a neighbour that only touches the label (centre outside, IoU 0.17 < 0.3) is masked', 0 in x['kept'] and len(x['masked']) == 1 and not x['insertions'])
+    check('overlaps_labelled: centre inside -> True; IoU 0.300 (centre outside) -> True; IoU 0.18 -> False; far away -> False',
+          overlaps_labelled((0, 0, 10, 10), [(2, 2, 6, 6)]) and overlaps_labelled((0, 0, 10, 10), [(7, 0, 17, 10)]) is False and overlaps_labelled((0, 0, 10, 10), [(10 * 0.538, 0, 10 * 1.538, 10)])
+          and not overlaps_labelled((0, 0, 10, 10), [(40, 40, 50, 50)]))
+    rng_ = np.random.default_rng(9); img = rng_.integers(0, 256, (300, 400, 3), dtype=np.uint8); g0 = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    g, med = masked_gray(img, [(20, 20, 380, 120)], holes=[(100, 40, 160, 90)], keep=[(140, 50, 170, 80)])
+    ins_hole = np.zeros(g.shape, bool); ins_hole[40:90, 100:160] = True; lab = np.zeros(g.shape, bool); lab[50:80, 140:170] = True
+    check('CV-A3 mask: a hole is median gray inside the band, a labelled box that the hole overlaps is restored, the rest of the band is the photo',
+          (g[ins_hole & ~lab] == med).all() and (g[lab] == g0[lab]).all() and (g[20:120, 20:380][~ins_hole[20:120, 20:380] & ~lab[20:120, 20:380]] == g0[20:120, 20:380][~ins_hole[20:120, 20:380] & ~lab[20:120, 20:380]]).all())
+    # CV-A3 rule B: kenong glyphs above no digit (PDF text layer)
+    sy = lambda cls, x0, y0, x1, y1: {'cls': cls, 'box': [x0, y0, x1, y1]}
+    ok_ = [sy('2', 74, 132, 79, 140), sy('kenong', 72.8, 127.8, 81.3, 130.3), sy('kempul', 72.8, 125.4, 81.3, 127.9)]
+    check('rule B: a kenong above its digit is attached (0 lone); a kenong left of a digit with no digit under it is lone (1)', lone_kenong(ok_) == 0 and lone_kenong(ok_ + [sy('kenong', 61.3, 127.8, 69.8, 130.3)]) == 1)
+    check('rule B: a kenong aligned horizontally with a digit but 3 digit heights away is lone; 1.5 digit heights away it is attached',
+          lone_kenong([sy('2', 74, 132, 79, 140), sy('kenong', 72, 164, 80, 166.5)]) == 1 and lone_kenong([sy('2', 74, 132, 79, 140), sy('kenong', 72, 152, 80, 154.5)]) == 0)
+    got = sorted({r['ID'] for r in all_photos() if photo_lone_kenong(r['file']) > 0})
+    check(f'rule B on the 39 source PDFs drops exactly {sorted(EXPECT_EXCLUDED)} (got {got}); lone kenong glyphs in W5P1: {photo_lone_kenong("SM_Sampak_Sampak.pdf")}', set(got) == EXPECT_EXCLUDED and photo_lone_kenong('SM_Sampak_Sampak.pdf') == 48)
     # mask: pixels outside the bands are exactly the median gray, inside unchanged
     rng = np.random.default_rng(3); img = rng.integers(0, 256, (400, 500, 3), dtype=np.uint8)
     g, med = masked_gray(img, [(50.2, 60.7, 200.1, 120.4)]); g0 = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
