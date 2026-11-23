@@ -1,0 +1,115 @@
+================ CV FINAL: S1 / S2 / S3 on 39 handwritten photos, SER % (ChatGPT = descriptive reference, no test) ================
+checks: S1 recomputed from its cache equals results/s1_all39.csv (all 39 photos); ChatGPT mean / median reproduce the stored 27.89 / 1.59 (W1-W7) and 4.42 / 1.56 (W8-W13)
+
+-- pooled (39)
+   S1       n=39  SER mean  21.19  median  11.25 | octave wrong   4.3% | exact gatra  62.9% | F1 gong/kenong/kempul 0.79/0.88/0.85
+   S2       n=39  SER mean  16.48  median  12.40 | octave wrong   2.9% | exact gatra  66.6% | F1 gong/kenong/kempul 0.85/0.87/0.83
+   S3       n=39  SER mean  18.98  median  14.49 | octave wrong   3.1% | exact gatra  64.7% | F1 gong/kenong/kempul 0.82/0.90/0.87
+   ChatGPT  n=39  SER mean  17.06  median   1.56 | octave wrong   2.9% | exact gatra  64.0% | F1 gong/kenong/kempul 0.93/0.72/0.65
+
+-- fold A test W8-W13 (18)
+   S1       n=18  SER mean  24.65  median  11.44 | octave wrong   6.0% | exact gatra  68.6% | F1 gong/kenong/kempul 0.78/0.83/0.87
+   S2       n=18  SER mean  15.03  median   5.45 | octave wrong   2.2% | exact gatra  74.8% | F1 gong/kenong/kempul 0.92/0.88/0.90
+   S3       n=18  SER mean  19.88  median  16.02 | octave wrong   2.8% | exact gatra  68.9% | F1 gong/kenong/kempul 0.86/0.90/0.88
+   ChatGPT  n=18  SER mean   4.42  median   1.56 | octave wrong   1.7% | exact gatra  77.8% | F1 gong/kenong/kempul 0.96/0.92/0.70
+
+-- fold B test W1-W7 (21)
+   S1       n=21  SER mean  18.22  median  10.71 | octave wrong   2.9% | exact gatra  58.0% | F1 gong/kenong/kempul 0.80/0.91/0.84
+   S2       n=21  SER mean  17.73  median  15.60 | octave wrong   3.4% | exact gatra  59.6% | F1 gong/kenong/kempul 0.79/0.87/0.81
+   S3       n=21  SER mean  18.21  median  14.49 | octave wrong   3.3% | exact gatra  61.0% | F1 gong/kenong/kempul 0.78/0.90/0.86
+   ChatGPT  n=21  SER mean  27.89  median   1.59 | octave wrong   4.0% | exact gatra  52.1% | F1 gong/kenong/kempul 0.90/0.64/0.64
+
+================ COMPARISONS (gain = SER(reference) - SER(tested), points; positive = tested is better). Significant only if sign p < 0.05 AND the 95% CI excludes 0. ================
+PRIMARY (the only decisive test): S3 vs S1, all 39 photos pooled. S2 vs S1 and S3 vs S2 are secondary (ablation); per-fold rows are secondary. No correction for multiple comparisons.
+   PRIMARY   S3 vs S1 [pooled (39)]: gain +2.20 pts (95% CI -3.33 to +8.23); better 20 / worse 16 / equal 3; sign p = 0.618; not significant  [writer-cluster CI -5.29 to +11.24, 13 writers]
+   PRIMARY   S3 vs S1 [fold A test W8-W13 (18)]: gain +4.77 pts (95% CI -5.16 to +15.72); better 10 / worse 7 / equal 1; sign p = 0.629; not significant  [writer-cluster CI -8.34 to +22.18, 6 writers]
+   PRIMARY   S3 vs S1 [fold B test W1-W7 (21)]: gain +0.01 pts (95% CI -5.64 to +5.77); better 10 / worse 9 / equal 2; sign p = 1.000; not significant  [writer-cluster CI -7.17 to +7.60, 7 writers]
+   SECONDARY S2 vs S1 [pooled (39)]: gain +4.70 pts (95% CI -0.61 to +10.49); better 21 / worse 12 / equal 6; sign p = 0.163; not significant  [writer-cluster CI -0.99 to +12.10, 13 writers]
+   SECONDARY S2 vs S1 [fold A test W8-W13 (18)]: gain +9.61 pts (95% CI +0.82 to +19.58); better 11 / worse 3 / equal 4; sign p = 0.057; not significant  [writer-cluster CI +1.62 to +22.69, 6 writers]
+   SECONDARY S2 vs S1 [fold B test W1-W7 (21)]: gain +0.49 pts (95% CI -5.42 to +6.43); better 10 / worse 9 / equal 2; sign p = 1.000; not significant  [writer-cluster CI -5.24 to +6.86, 7 writers]
+   SECONDARY S3 vs S2 [pooled (39)]: gain -2.50 pts (95% CI -5.65 to +0.63); better 13 / worse 21 / equal 5; sign p = 0.229; not significant  [writer-cluster CI -6.07 to +0.77, 13 writers]
+   SECONDARY S3 vs S2 [fold A test W8-W13 (18)]: gain -4.84 pts (95% CI -9.51 to -0.04); better 4 / worse 11 / equal 3; sign p = 0.118; not significant  [writer-cluster CI -10.14 to +0.27, 6 writers]
+   SECONDARY S3 vs S2 [fold B test W1-W7 (21)]: gain -0.49 pts (95% CI -4.39 to +3.47); better 9 / worse 10 / equal 2; sign p = 1.000; not significant  [writer-cluster CI -4.34 to +2.59, 7 writers]
+
+================ PER WRITER: mean SER % (3 photos each), and gains in points ================
+system  photos     S1     S2     S3  ChatGPT  gain S3 vs S1  gain S2 vs S1  gain S3 vs S2
+writer                                                                                   
+1            3  41.51  50.61  49.75    58.32          -8.24          -9.10           0.87
+2            3  19.33   5.79   5.79     0.61          13.54          13.53           0.01
+3            3  31.00  30.24  28.79    38.39           2.21           0.77           1.45
+4            3   9.26  12.92  16.01     0.78          -6.74          -3.65          -3.09
+5            3   0.00   3.40  14.12    66.40         -14.12          -3.40         -10.72
+6            3  18.29   6.76   4.10    14.72          14.20          11.53           2.66
+7            3   8.13  14.37   8.95    15.99          -0.82          -6.23           5.42
+8            3  11.74   4.98   2.38     4.45           9.36           6.75           2.60
+9            3  11.43   5.98   5.19     0.78           6.24           5.45           0.78
+10           3  69.92  28.43  25.80    12.98          44.13          41.49           2.63
+11           3  45.11  41.39  51.02     6.62          -5.91           3.72          -9.63
+12           3   3.89   3.10  15.68     0.77         -11.79           0.78         -12.57
+13           3   5.80   6.32  19.20     0.94         -13.41          -0.52         -12.88
+
+================ W10 AND W12 SEPARATELY (CV-A1 risk: faint ink / low resolution); low-res = W10P3, W12P1, W12P2, W12P3 ================
+system      S1     S2     S3  ChatGPT  low-res  gain S3 vs S1  gain S2 vs S1
+ID                                                                          
+W10P1   106.67  45.00  45.83    30.83    False          60.83          61.67
+W10P2    70.31  14.06  25.00     1.56    False          45.31          56.25
+W10P3    32.79  26.23   6.56     6.56     True          26.23           6.56
+W12P1     0.00   0.00   7.50     0.00     True          -7.50           0.00
+W12P2     3.85   3.85  20.00     1.54     True         -16.15           0.00
+W12P3     7.81   5.47  19.53     0.78     True         -11.72           2.34
+   the 4 low-resolution photos: mean SER S1 11.11, S2 8.89, S3 13.40, ChatGPT 2.22 | mean gain S2 vs S1 +2.23, S3 vs S1 -2.29; photos S3 better / worse than S1: 1 / 3 (descriptive, not part of the rule)
+   W10 (3 photos): mean SER S1 69.92, S2 28.43, S3 25.80, ChatGPT 12.98 | mean gain S2 vs S1 +41.49, S3 vs S1 +44.13; photos S3 better / worse than S1: 3 / 0 (descriptive, not part of the rule)
+   W12 (3 photos): mean SER S1 3.89, S2 3.10, S3 15.68, ChatGPT 0.77 | mean gain S2 vs S1 +0.78, S3 vs S1 -11.79; photos S3 better / worse than S1: 0 / 3 (descriptive, not part of the rule)
+
+================ PRINT CHECK (descriptive): 43 test songs, A rules in auto mode, per system; gain = SER(S1) - SER(system) per page ================
+seen = the songs of the 15 photos whose pseudo-labelled tiles trained that S3 model (S1 and S2 are shown on the same subsets); the S3 models are not pooled
+
+-- all 43 songs
+   clean    S1   pages 43  SER mean  1.42 median  0.00 | vs S1: better 0 / worse 0 / equal 43, mean gain +0.00 | F1 garis 0.600  gong 0.973  kenong 0.980  kempul 0.995  kethuk 0.998  gong_suwuk 1.000
+   clean    S2   pages 43  SER mean  1.42 median  0.00 | vs S1: better 0 / worse 0 / equal 43, mean gain +0.00 | F1 garis 0.600  gong 0.970  kenong 0.979  kempul 0.995  kethuk 0.996  gong_suwuk 1.000
+   clean    S3A  pages 43  SER mean  2.06 median  0.00 | vs S1: better 0 / worse 7 / equal 36, mean gain -0.64 | F1 garis 0.488  gong 0.966  kenong 0.977  kempul 0.993  kethuk 0.989  gong_suwuk 0.870
+   clean    S3B  pages 43  SER mean  1.42 median  0.00 | vs S1: better 0 / worse 0 / equal 43, mean gain +0.00 | F1 garis 0.600  gong 0.973  kenong 0.979  kempul 0.995  kethuk 0.996  gong_suwuk 1.000
+   degraded S1   pages 43  SER mean  2.01 median  0.00 | vs S1: better 0 / worse 0 / equal 43, mean gain +0.00 | F1 garis 0.600  gong 0.973  kenong 0.970  kempul 0.979  kethuk 0.941  gong_suwuk 0.800
+   degraded S2   pages 43  SER mean  2.32 median  0.00 | vs S1: better 4 / worse 7 / equal 32, mean gain -0.31 | F1 garis 0.600  gong 0.961  kenong 0.958  kempul 0.974  kethuk 0.955  gong_suwuk 0.818
+   degraded S3A  pages 43  SER mean  3.05 median  0.00 | vs S1: better 3 / worse 11 / equal 29, mean gain -1.04 | F1 garis 0.600  gong 0.943  kenong 0.931  kempul 0.935  kethuk 0.823  gong_suwuk 0.737
+   degraded S3B  pages 43  SER mean  3.25 median  0.00 | vs S1: better 3 / worse 11 / equal 29, mean gain -1.25 | F1 garis 0.524  gong 0.959  kenong 0.948  kempul 0.962  kethuk 0.915  gong_suwuk 0.857
+
+-- seen by S3-A (15)
+   clean    S1   pages 15  SER mean  0.00 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis nan  gong 1.000  kenong 1.000  kempul 1.000  kethuk 1.000  gong_suwuk 1.000
+   clean    S2   pages 15  SER mean  0.00 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis nan  gong 1.000  kenong 1.000  kempul 1.000  kethuk 1.000  gong_suwuk 1.000
+   clean    S3A  pages 15  SER mean  0.99 median  0.00 | vs S1: better 0 / worse 1 / equal 14, mean gain -0.99 | F1 garis nan  gong 0.989  kenong 0.998  kempul 0.996  kethuk 1.000  gong_suwuk 1.000
+   clean    S3B  pages 15  SER mean  0.00 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis nan  gong 1.000  kenong 1.000  kempul 1.000  kethuk 1.000  gong_suwuk 1.000
+   degraded S1   pages 15  SER mean  0.28 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis nan  gong 1.000  kenong 0.996  kempul 0.996  kethuk 0.932  gong_suwuk 1.000
+   degraded S2   pages 15  SER mean  0.59 median  0.00 | vs S1: better 0 / worse 2 / equal 13, mean gain -0.31 | F1 garis nan  gong 0.989  kenong 0.995  kempul 0.998  kethuk 0.969  gong_suwuk 0.800
+   degraded S3A  pages 15  SER mean  1.65 median  0.00 | vs S1: better 0 / worse 4 / equal 11, mean gain -1.37 | F1 garis nan  gong 0.967  kenong 0.977  kempul 0.976  kethuk 0.800  gong_suwuk 1.000
+   degraded S3B  pages 15  SER mean  1.13 median  0.00 | vs S1: better 0 / worse 3 / equal 12, mean gain -0.85 | F1 garis nan  gong 0.989  kenong 0.990  kempul 0.996  kethuk 0.874  gong_suwuk 1.000
+
+-- unseen by S3-A (28)
+   clean    S1   pages 28  SER mean  2.18 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis 0.600  gong 0.964  kenong 0.968  kempul 0.992  kethuk 0.996  gong_suwuk 1.000
+   clean    S2   pages 28  SER mean  2.18 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis 0.600  gong 0.960  kenong 0.967  kempul 0.992  kethuk 0.993  gong_suwuk 1.000
+   clean    S3A  pages 28  SER mean  2.63 median  0.00 | vs S1: better 0 / worse 6 / equal 22, mean gain -0.45 | F1 garis 0.488  gong 0.959  kenong 0.965  kempul 0.992  kethuk 0.982  gong_suwuk 0.842
+   clean    S3B  pages 28  SER mean  2.18 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis 0.600  gong 0.964  kenong 0.967  kempul 0.992  kethuk 0.993  gong_suwuk 1.000
+   degraded S1   pages 28  SER mean  2.93 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis 0.600  gong 0.964  kenong 0.955  kempul 0.970  kethuk 0.947  gong_suwuk 0.750
+   degraded S2   pages 28  SER mean  3.24 median  0.00 | vs S1: better 4 / worse 5 / equal 19, mean gain -0.31 | F1 garis 0.600  gong 0.951  kenong 0.936  kempul 0.962  kethuk 0.947  gong_suwuk 0.824
+   degraded S3A  pages 28  SER mean  3.80 median  0.00 | vs S1: better 3 / worse 7 / equal 18, mean gain -0.87 | F1 garis 0.600  gong 0.935  kenong 0.903  kempul 0.915  kethuk 0.835  gong_suwuk 0.667
+   degraded S3B  pages 28  SER mean  4.39 median  0.00 | vs S1: better 3 / worse 8 / equal 17, mean gain -1.46 | F1 garis 0.537  gong 0.949  kenong 0.922  kempul 0.946  kethuk 0.938  gong_suwuk 0.824
+
+-- seen by S3-B (15)
+   clean    S1   pages 15  SER mean  0.00 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis 1.000  gong 1.000  kenong 1.000  kempul 1.000  kethuk 1.000  gong_suwuk 1.000
+   clean    S2   pages 15  SER mean  0.00 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis 1.000  gong 0.994  kenong 1.000  kempul 1.000  kethuk 1.000  gong_suwuk 1.000
+   clean    S3A  pages 15  SER mean  0.81 median  0.00 | vs S1: better 0 / worse 5 / equal 10, mean gain -0.81 | F1 garis 0.800  gong 0.993  kenong 0.993  kempul 1.000  kethuk 0.992  gong_suwuk 0.833
+   clean    S3B  pages 15  SER mean  0.00 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis 1.000  gong 1.000  kenong 1.000  kempul 1.000  kethuk 1.000  gong_suwuk 1.000
+   degraded S1   pages 15  SER mean  1.10 median  0.00 | vs S1: better 0 / worse 0 / equal 15, mean gain +0.00 | F1 garis 1.000  gong 1.000  kenong 0.997  kempul 1.000  kethuk 0.966  gong_suwuk 0.833
+   degraded S2   pages 15  SER mean  0.27 median  0.00 | vs S1: better 4 / worse 2 / equal 9, mean gain +0.83 | F1 garis 1.000  gong 0.997  kenong 0.993  kempul 1.000  kethuk 0.961  gong_suwuk 1.000
+   degraded S3A  pages 15  SER mean  1.10 median  0.00 | vs S1: better 3 / worse 3 / equal 9, mean gain -0.00 | F1 garis 1.000  gong 0.980  kenong 0.976  kempul 0.984  kethuk 0.851  gong_suwuk 0.833
+   degraded S3B  pages 15  SER mean  1.34 median  0.00 | vs S1: better 3 / worse 4 / equal 8, mean gain -0.24 | F1 garis 0.880  gong 1.000  kenong 0.987  kempul 0.988  kethuk 0.957  gong_suwuk 1.000
+
+-- unseen by S3-B (28)
+   clean    S1   pages 28  SER mean  2.18 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis nan  gong 0.954  kenong 0.973  kempul 0.993  kethuk 0.995  gong_suwuk 1.000
+   clean    S2   pages 28  SER mean  2.18 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis nan  gong 0.954  kenong 0.973  kempul 0.993  kethuk 0.990  gong_suwuk 1.000
+   clean    S3A  pages 28  SER mean  2.73 median  0.00 | vs S1: better 0 / worse 2 / equal 26, mean gain -0.55 | F1 garis nan  gong 0.947  kenong 0.972  kempul 0.992  kethuk 0.986  gong_suwuk 0.909
+   clean    S3B  pages 28  SER mean  2.18 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis nan  gong 0.954  kenong 0.973  kempul 0.993  kethuk 0.990  gong_suwuk 1.000
+   degraded S1   pages 28  SER mean  2.49 median  0.00 | vs S1: better 0 / worse 0 / equal 28, mean gain +0.00 | F1 garis nan  gong 0.954  kenong 0.962  kempul 0.974  kethuk 0.911  gong_suwuk 0.750
+   degraded S2   pages 28  SER mean  3.42 median  0.00 | vs S1: better 0 / worse 5 / equal 23, mean gain -0.92 | F1 garis nan  gong 0.935  kenong 0.946  kempul 0.968  kethuk 0.948  gong_suwuk 0.600
+   degraded S3A  pages 28  SER mean  4.10 median  0.00 | vs S1: better 0 / worse 8 / equal 20, mean gain -1.60 | F1 garis nan  gong 0.917  kenong 0.916  kempul 0.924  kethuk 0.786  gong_suwuk 0.571
+   degraded S3B  pages 28  SER mean  4.28 median  0.00 | vs S1: better 0 / worse 7 / equal 21, mean gain -1.79 | F1 garis nan  gong 0.931  kenong 0.935  kempul 0.956  kethuk 0.862  gong_suwuk 0.667
