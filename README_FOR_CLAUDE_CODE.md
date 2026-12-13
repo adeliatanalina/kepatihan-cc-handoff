@@ -1,4 +1,4 @@
-# Handoff for Claude Code: Kepatihan OMR, improving handwriting (30 Oct 2026)
+# Handoff: Kepatihan OMR, improving handwriting (30 Oct 2026)
 
 You are helping **Della (Adelia Tanalina Yumna)**, Informatics, ITS Surabaya. She continued this research from her
 partner Alam. The project reads **kepatihan** (Javanese gamelan number notation) from photos and outputs text, CSV and MIDI.
